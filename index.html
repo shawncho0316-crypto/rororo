@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roche Phone Call Prep — 영어 일정 조율 콜 연습</title>
+<style>
+  :root {
+    --ink: #16161d;
+    --ink-soft: #3d3d47;
+    --paper: #faf8f4;
+    --panel: #ffffff;
+    --line: #e3ddd3;
+    --line-soft: #efeae1;
+    --roche: #0066cc;
+    --roche-deep: #004a99;
+    --roche-wash: #eef5fc;
+    --accent: #d8694a;
+    --accent-wash: #fbeee9;
+    --gold: #b8893a;
+    --green: #4a8a5c;
+    --green-wash: #eef5f0;
+    --mute: #8c867a;
+    --shadow: 0 1px 2px rgba(20,20,29,.04), 0 8px 24px rgba(20,20,29,.06);
+    --shadow-lift: 0 2px 6px rgba(20,20,29,.06), 0 16px 40px rgba(20,20,29,.1);
+    --bar-bg: rgba(250,248,244,.88);
+    --note-bg: #fffdf7;
+    --note-border: #ece3cf;
+    --invert-bg: #16161d;
+    --invert-fg: #ffffff;
+  }
+
+  [data-theme="dark"] {
+    --ink: #ece9e3;
+    --ink-soft: #c2bdb3;
+    --paper: #14151a;
+    --panel: #1d1f26;
+    --line: #32343d;
+    --line-soft: #282a32;
+    --roche: #5aa9f0;
+    --roche-deep: #8fc4f7;
+    --roche-wash: #1a2735;
+    --accent: #e8916f;
+    --accent-wash: #2e2019;
+    --gold: #d4a857;
+    --green: #6fb583;
+    --green-wash: #1b2a20;
+    --mute: #8a857a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.4), 0 16px 40px rgba(0,0,0,.5);
+    --bar-bg: rgba(20,21,26,.9);
+    --note-bg: #221f17;
+    --note-border: #3a3526;
+    --invert-bg: #2a2d36;
+    --invert-fg: #f3f1ec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Dark-mode fixes for elements with hardcoded light backgrounds */
+  [data-theme="dark"] .tip { background: var(--green-wash); border-color: #2c4233; }
+  [data-theme="dark"] .tip.warn { background: #2b2415; border-color: #4a3f22; }
+  [data-theme="dark"] .tip.crit { background: #321b1b; border-color: #5a2f2f; }
+  [data-theme="dark"] .section-tag.crit { background: #321b1b; color: #f0a0a0; }
+  [data-theme="dark"] .scn-intro { background: var(--accent-wash); border-color: #4a3328; }
+  [data-theme="dark"] .context-card { border-color: #244055; }
+  [data-theme="dark"] .tip-body b, [data-theme="dark"] .learn-body .pt-head { color: var(--ink); }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 80px;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--roche);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--roche); display: inline-block;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800; letter-spacing: -.02em; line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  h1 .sub { display: block; color: var(--accent); font-size: .62em; font-weight: 700; margin-top: 6px; letter-spacing: -.01em; }
+  .lead {
+    font-size: 16px; color: var(--ink-soft); max-width: 620px;
+  }
+  .context-card {
+    margin-top: 26px;
+    background: var(--roche-wash);
+    border: 1px solid #d4e6f7;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .context-card .ico {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
+    background: var(--roche); color: #fff; display: grid; place-items: center;
+    font-size: 19px;
+  }
+  .context-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 4px; color: var(--roche-deep); }
+  .context-card p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* ---------- Progress ---------- */
+  .progress-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 12px 0;
+    margin-bottom: 30px;
+    transition: background .3s ease;
+  }
+  .progress-inner { display: flex; align-items: center; gap: 14px; }
+  .progress-track { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--roche), var(--accent)); border-radius: 99px; transition: width .4s ease; }
+  .progress-label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .progress-label b { color: var(--roche); }
+  .theme-toggle {
+    flex-shrink: 0; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 99px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+    font-size: 12px; font-weight: 700; transition: all .18s ease;
+  }
+  .theme-toggle:hover { border-color: var(--roche); color: var(--roche); transform: translateY(-1px); }
+  .theme-toggle .tt-icon { font-size: 14px; line-height: 1; }
+  @media (max-width: 480px) { .theme-toggle .tt-label { display: none; } .theme-toggle { padding: 6px 9px; } }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px;
+  }
+  .tab {
+    font-size: 13px; font-weight: 700; font-family: inherit;
+    padding: 9px 15px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+    transition: all .18s ease; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .tab .num { font-size: 11px; opacity: .55; font-variant-numeric: tabular-nums; }
+  .tab:hover { border-color: var(--roche); color: var(--roche); }
+  .tab.active { background: var(--invert-bg); color: var(--invert-fg); border-color: var(--invert-bg); }
+  .tab.active .num { opacity: .7; }
+
+  /* ---------- Section ---------- */
+  .section { display: none; animation: fade .35s ease; }
+  .section.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-head { margin-bottom: 24px; }
+  .section-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 6px;
+    background: var(--accent-wash); color: var(--accent); margin-bottom: 12px;
+  }
+  .section-tag.crit { background: #fdeaea; color: #c0392b; }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 8px; }
+  .section-head .ko { font-size: 14.5px; color: var(--mute); font-weight: 600; }
+  .section-head .desc { font-size: 14.5px; color: var(--ink-soft); margin-top: 10px; max-width: 640px; }
+
+  /* ---------- Scenario block ---------- */
+  .scenario {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    box-shadow: var(--shadow); transition: box-shadow .2s ease;
+  }
+  .scenario:hover { box-shadow: var(--shadow-lift); }
+  .scenario-trigger {
+    display: flex; gap: 11px; align-items: flex-start; margin-bottom: 16px;
+    padding-bottom: 15px; border-bottom: 1px dashed var(--line);
+  }
+  .trigger-ico {
+    flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px;
+    background: var(--roche-wash); color: var(--roche); display: grid; place-items: center;
+    font-size: 15px; font-weight: 800;
+  }
+  .trigger-text .when { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--roche); margin-bottom: 3px; }
+  .trigger-text .situ { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .trigger-text .situ-en { font-size: 13px; color: var(--mute); font-style: italic; margin-top: 2px; }
+
+  .lines-label {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--mute); margin-bottom: 11px; display: flex; align-items: center; gap: 8px;
+  }
+  .lines-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+
+  .line {
+    position: relative; padding: 13px 15px 13px 46px;
+    border-radius: 11px; background: var(--paper); border: 1px solid var(--line-soft);
+    margin-bottom: 9px; cursor: pointer; transition: all .16s ease;
+  }
+  .line:last-child { margin-bottom: 0; }
+  .line:hover { border-color: var(--roche); background: #fff; }
+  .line .opt-num {
+    position: absolute; left: 14px; top: 13px;
+    width: 21px; height: 21px; border-radius: 6px; background: var(--invert-bg);
+    color: var(--invert-fg); font-size: 11px; font-weight: 800; display: grid; place-items: center;
+  }
+  .line.primary .opt-num { background: var(--accent); }
+  .line .en { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .line .ko-trans { font-size: 12.5px; color: var(--mute); margin-top: 4px; }
+  .line .copy-hint {
+    position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 11px; font-weight: 700; color: var(--roche); opacity: 0;
+    transition: opacity .16s ease; pointer-events: none;
+  }
+  .line:hover .copy-hint { opacity: .8; }
+  .line.copied { border-color: var(--green); background: var(--green-wash); }
+  .line.copied .copy-hint { opacity: 1; color: var(--green); }
+  .badge-best {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em;
+    background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 5px;
+    margin-left: 8px; vertical-align: middle; text-transform: uppercase;
+  }
+
+  /* ---------- Learn note (details) ---------- */
+  .learn {
+    margin: -3px 0 9px; border-radius: 10px;
+    background: var(--note-bg); border: 1px solid var(--note-border);
+    overflow: hidden; transition: background .3s ease, border-color .3s ease;
+  }
+  .learn > summary {
+    list-style: none; cursor: pointer; padding: 9px 14px;
+    font-size: 12px; font-weight: 700; color: var(--gold);
+    display: flex; align-items: center; gap: 8px; user-select: none;
+    transition: color .15s ease;
+  }
+  .learn > summary::-webkit-details-marker { display: none; }
+  .learn > summary .tri {
+    display: inline-block; transition: transform .2s ease; font-size: 10px;
+  }
+  .learn[open] > summary .tri { transform: rotate(90deg); }
+  .learn > summary:hover { color: var(--accent); }
+  .learn > summary .lbl-type {
+    font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 5px; background: var(--accent-wash); color: var(--accent);
+  }
+  .learn-body {
+    padding: 4px 16px 15px; font-size: 13px; color: var(--ink-soft); line-height: 1.6;
+    border-top: 1px dashed var(--note-border);
+    margin-top: 2px; padding-top: 12px;
+  }
+  .learn-body .pt { margin-bottom: 12px; }
+  .learn-body .pt:last-child { margin-bottom: 0; }
+  .learn-body .pt-head {
+    font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .learn-body .pt-head .chip {
+    font-size: 9.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 4px;
+  }
+  .chip.gram { background: var(--roche-wash); color: var(--roche); }
+  .chip.idiom { background: var(--accent-wash); color: var(--accent); }
+  .chip.word { background: var(--green-wash); color: var(--green); }
+  .chip.phrase { background: #f3ecd8; color: var(--gold); }
+  [data-theme="dark"] .chip.phrase { background: #2e2716; }
+  .learn-body .ex {
+    background: var(--panel); border: 1px solid var(--line-soft); border-radius: 7px;
+    padding: 7px 11px; margin-top: 5px; font-size: 12.5px;
+  }
+  .learn-body .ex .ex-en { color: var(--ink); font-weight: 600; }
+  .learn-body .ex .ex-ko { color: var(--mute); font-size: 11.5px; margin-top: 2px; }
+  .learn-body .ex + .ex { margin-top: 6px; }
+
+  /* ---------- Tip box ---------- */
+  .tip {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--green-wash); border: 1px solid #cfe5d6;
+    border-radius: 12px; padding: 15px 17px; margin-top: 16px;
+  }
+  .tip.warn { background: #fdf4e7; border-color: #f0dcb8; }
+  .tip.crit { background: #fdeaea; border-color: #f3cccc; }
+  .tip .tip-ico { flex-shrink: 0; font-size: 17px; line-height: 1.5; }
+  .tip .tip-body { font-size: 13.5px; color: var(--ink-soft); }
+  .tip .tip-body b { color: var(--ink); }
+
+  /* ---------- Vocab / extra cards ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    padding: 17px 18px; box-shadow: var(--shadow);
+  }
+  .mini-card h4 {
+    font-size: 14px; font-weight: 800; margin-bottom: 11px; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mini-card h4 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--roche); }
+  .vocab-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 8px 0; border-bottom: 1px dashed var(--line-soft); font-size: 13.5px;
+  }
+  .vocab-row:last-child { border-bottom: none; }
+  .vocab-row .term { font-weight: 700; color: var(--ink); }
+  .vocab-row .mean { color: var(--mute); text-align: right; flex-shrink: 0; }
+
+  .phrase-chip {
+    display: block; padding: 10px 13px; background: var(--paper);
+    border: 1px solid var(--line-soft); border-radius: 9px; margin-bottom: 8px;
+    cursor: pointer; transition: all .16s ease;
+  }
+  .phrase-chip:last-child { margin-bottom: 0; }
+  .phrase-chip:hover { border-color: var(--roche); background: #fff; }
+  .phrase-chip .pe { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .phrase-chip .pk { font-size: 12px; color: var(--mute); margin-top: 2px; }
+  .phrase-chip.copied { border-color: var(--green); background: var(--green-wash); }
+
+  /* ---------- Number / timezone helper ---------- */
+  .tz-box {
+    background: linear-gradient(135deg, var(--roche-deep), var(--roche));
+    color: #fff; border-radius: 16px; padding: 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow-lift);
+  }
+  .tz-box h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 9px; }
+  .tz-box p { font-size: 13.5px; opacity: .9; margin-bottom: 18px; }
+  .tz-cols { display: flex; gap: 16px; align-items: stretch; }
+  @media (max-width: 520px) { .tz-cols { flex-direction: column; gap: 12px; } }
+  .tz-col { flex: 1; background: rgba(255,255,255,.12); border-radius: 12px; padding: 16px; text-align: center; }
+  .tz-col .place { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .tz-col .flag { font-size: 26px; margin: 6px 0; }
+  .tz-col .note { font-size: 12.5px; opacity: .92; }
+  .tz-arrow { display: grid; place-items: center; font-size: 22px; opacity: .8; }
+  @media (max-width: 520px) { .tz-arrow { transform: rotate(90deg); } }
+
+  /* ---------- Pronunciation ---------- */
+  .pron-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center;
+    padding: 11px 0; border-bottom: 1px dashed var(--line-soft);
+  }
+  .pron-row:last-child { border-bottom: none; }
+  .pron-row .word { font-size: 14.5px; font-weight: 700; }
+  .pron-row .say { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .pron-row .say .stress { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Footer nav ---------- */
+  .foot-nav {
+    display: flex; justify-content: space-between; gap: 12px; margin-top: 36px;
+    padding-top: 24px; border-top: 1px solid var(--line);
+  }
+  .nav-btn {
+    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    padding: 12px 20px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); transition: all .16s ease;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--roche); color: var(--roche); transform: translateY(-1px); }
+  .nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .nav-btn.next { background: var(--invert-bg); color: var(--invert-fg); border-color: var(--invert-bg); }
+  .nav-btn.next:hover:not(:disabled) { background: var(--roche-deep); border-color: var(--roche-deep); color: #fff; }
+
+  /* toast */
+  .toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--invert-bg); color: var(--invert-fg); padding: 11px 20px; border-radius: 99px;
+    font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-lift);
+    opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .flow-strip {
+    display: flex; gap: 0; margin: 28px 0 0; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .flow-step { flex: 1; padding: 13px 8px; text-align: center; font-size: 12px; font-weight: 700;
+    color: var(--mute); border-right: 1px solid var(--line-soft); position: relative; }
+  .flow-step:last-child { border-right: none; }
+  .flow-step .fn { display: block; font-size: 16px; color: var(--roche); margin-bottom: 2px; }
+  .flow-step.on { background: var(--roche-wash); color: var(--roche-deep); }
+
+  /* ---------- Dialogue scenarios ---------- */
+  .scn-intro {
+    background: var(--accent-wash); border: 1px solid #f0d4c9;
+    border-radius: 13px; padding: 16px 18px; margin-bottom: 20px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .scn-intro .ico { flex-shrink: 0; font-size: 19px; }
+  .scn-intro p { font-size: 13.5px; color: var(--ink-soft); }
+  .scn-intro b { color: var(--accent); }
+
+  .scn-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; margin-bottom: 18px; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .scn-header {
+    padding: 16px 20px; background: var(--invert-bg); color: var(--invert-fg);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .scn-header .scn-no {
+    flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(255,255,255,.15); display: grid; place-items: center;
+    font-size: 14px; font-weight: 800;
+  }
+  .scn-header .scn-title { font-size: 14.5px; font-weight: 700; }
+  .scn-header .scn-sub { font-size: 12px; opacity: .7; margin-top: 1px; }
+
+  .dialogue { padding: 16px 18px 18px; }
+  .turn { display: flex; gap: 11px; margin-bottom: 13px; }
+  .turn:last-child { margin-bottom: 0; }
+  .turn .avatar {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800;
+  }
+  .turn.them .avatar { background: var(--roche-wash); color: var(--roche); }
+  .turn.you .avatar { background: var(--accent); color: #fff; }
+  .bubble-wrap { flex: 1; min-width: 0; }
+  .who { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .turn.them .who { color: var(--roche); }
+  .turn.you .who { color: var(--accent); }
+  .bubble {
+    padding: 11px 14px; border-radius: 12px; font-size: 14px; line-height: 1.55;
+    position: relative;
+  }
+  .turn.them .bubble { background: var(--roche-wash); color: var(--ink); border-top-left-radius: 4px; }
+  .turn.you .bubble {
+    background: var(--accent-wash); color: var(--ink); border-top-left-radius: 4px;
+    cursor: pointer; transition: all .16s ease; border: 1px solid transparent;
+  }
+  .turn.you .bubble:hover { border-color: var(--accent); background: #fff; }
+  .turn.you .bubble::after {
+    content: "탭하면 복사 ⧉"; position: absolute; right: 11px; bottom: 6px;
+    font-size: 10px; color: var(--accent); opacity: 0; transition: opacity .16s;
+  }
+  .turn.you .bubble:hover::after { opacity: .7; }
+  .turn.you .bubble.copied { background: var(--green-wash); border-color: var(--green); }
+  .bubble .ko-sub { display: block; font-size: 12px; color: var(--mute); margin-top: 5px; }
+
+  .copy-you-btn {
+    width: 100%; font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 11px; border: 1px dashed var(--accent); background: var(--accent-wash);
+    color: var(--accent); border-radius: 10px; cursor: pointer; margin-top: 6px;
+    transition: all .16s ease;
+  }
+  .copy-you-btn:hover { background: var(--accent); color: #fff; }
+
+  /* learn-note nested under a dialogue 'you' bubble */
+  .turn-note { margin: -6px 0 13px 43px; }
+  @media (max-width: 480px) { .turn-note { margin-left: 0; } }
+
+  .closing-banner {
+    margin-top: 30px; background: var(--invert-bg); color: var(--invert-fg); border-radius: 16px;
+    padding: 26px; text-align: center;
+  }
+  .closing-banner h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .closing-banner p { font-size: 14px; opacity: .82; max-width: 480px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar">
+  <div class="wrap">
+    <div class="progress-inner">
+      <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+      <div class="progress-label"><b id="plearned">0</b> / <span id="ptotal">0</span> 표현 익힘</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="라이트/다크 모드 전환">
+        <span class="tt-icon" id="ttIcon">🌙</span>
+        <span class="tt-label" id="ttLabel">다크</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Roche Diagnostics · Interview Scheduling Call</span>
+    <h1>영어 일정 조율 폰콜 연습
+      <span class="sub">China office · schedule coordination call</span>
+    </h1>
+    <p class="lead">중국 지사에서 면접 일정 확인을 위해 영어로 전화가 옵니다. 순수 일정 조율 콜이니, 아래 상황별 표현을 입에 붙여두면 5분 안에 깔끔하게 끝납니다. 각 상황마다 표현 3~4개씩 — 상대가 어떻게 말해도 골라 쓸 수 있게. 실전 대화 14개와 부록까지 담았습니다.</p>
+
+    <div class="context-card">
+      <div class="ico">📞</div>
+      <div>
+        <h3>이 콜의 정체</h3>
+        <p>로슈 공고상 "면접 일정은 해외지사(중국)에서 담당, 일정 확인을 위해 중국 번호로 연락". 즉 <b>실무·임원 면접 날짜를 잡는 행정 통화</b>입니다. 깊은 경력 질문은 이 단계가 아니라 이후 면접에서 나옵니다. 핵심은 <b>시차 확인 + 못 알아들었을 때 되묻기</b> 둘.</p>
+      </div>
+    </div>
+
+    <div class="flow-strip">
+      <div class="flow-step on"><span class="fn">01</span>서류 전형 ✓</div>
+      <div class="flow-step on"><span class="fn">📞</span>일정 조율 콜<br>(지금 여기)</div>
+      <div class="flow-step"><span class="fn">02</span>실무·임원 면접</div>
+      <div class="flow-step"><span class="fn">03</span>종합 심사</div>
+      <div class="flow-step"><span class="fn">04</span>최종 합격</div>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <!-- ===================== SECTIONS RENDER HERE ===================== -->
+  <div id="sections"></div>
+
+  <div class="foot-nav">
+    <button class="nav-btn" id="prevBtn">← 이전</button>
+    <button class="nav-btn next" id="nextBtn">다음 →</button>
+  </div>
+
+  <div class="closing-banner">
+    <h3>전화 끊는 순간까지가 평가입니다</h3>
+    <p>일정 콜이라 가볍지만, 첫인상이 면접관에게 전달됩니다. 천천히 또박또박, 못 알아들으면 당당히 되묻기 — 그게 프로페셔널입니다. 행운을 빕니다, Dohyun.</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">복사됨!</div>
+
+<script>
+// ============================ DATA ============================
+const SECTIONS = [
+  {
+    id: 'open',
+    tag: 'STEP 1',
+    tagClass: '',
+    title: 'Opening',
+    ko: '전화를 받는 순간 · 첫 10초',
+    desc: '받자마자 천천히. 첫 마디의 톤과 발음이 첫인상을 정합니다. 이름은 또박또박, 끝을 살짝 올려 친근하게.',
+    blocks: [
+      {
+        when: '전화를 받을 때',
+        situ: '벨이 울리고 받는 순간',
+        situEn: 'You pick up the phone',
+        lines: [
+          { en: "Hello, this is Dohyun Cho speaking.", ko: "여보세요, 조도현입니다.", primary: true, note: { points: [{ type: "phrase", typeLabel: "구문", head: "this is + 이름 + speaking", body: "전화에서 '저는 ~입니다'를 말하는 가장 표준적인 표현. <b>speaking</b>이 핵심으로, '지금 말하고 있는 사람이 바로 나'라는 전화 전용 관용입니다. 'I am Dohyun'보다 훨씬 자연스럽습니다.", ex: [{ en: "This is she/he speaking.", ko: "(전화에서) 전데요." }, { en: "Speaking.", ko: "접니다. (이름 부르면 짧게 답)" }] }] } },
+          { en: "Hello, Dohyun Cho speaking. How can I help you?", ko: "여보세요, 조도현입니다. 무엇을 도와드릴까요?" },
+          { en: "Hello, this is Dohyun. May I ask who's calling?", ko: "여보세요, 도현입니다. 어디신지 여쭤봐도 될까요?" },
+          { en: "Good afternoon, this is Dohyun Cho.", ko: "안녕하세요, 조도현입니다. (오후 인사)" },
+        ]
+      },
+      {
+        when: '상대가 소개하면',
+        situ: '로슈/중국 지사라고 밝힐 때',
+        situEn: 'They introduce themselves',
+        lines: [
+          { en: "Yes, thank you for calling. I've been expecting your call.", ko: "네, 전화 주셔서 감사합니다. 연락 기다리고 있었습니다.", primary: true },
+          { en: "Hi, thank you for reaching out. Nice to speak with you.", ko: "안녕하세요, 연락 주셔서 감사합니다. 통화하게 되어 반갑습니다." },
+          { en: "Yes, of course. Thank you for getting in touch.", ko: "네, 그럼요. 연락 주셔서 감사합니다." },
+        ]
+      },
+      {
+        when: '안 들렸을 때',
+        situ: '상대 이름·소속이 잘 안 들리면',
+        situEn: "You didn't catch their name",
+        lines: [
+          { en: "Sorry, may I ask who I'm speaking with?", ko: "실례지만 누구신지 여쭤봐도 될까요?", primary: true, note: { points: [{ type: "phrase", typeLabel: "구문", head: "who I'm speaking with", body: "'누구와 통화 중인지'를 정중하게 묻는 간접의문문. 전치사 <b>with</b>가 문장 끝에 오는 게 포인트입니다. 'Who are you?'는 무례하게 들리니 전화에선 이 형태를 쓰세요.", ex: [{ en: "May I ask who's calling?", ko: "전화 주신 분이 누구신지요?" }, { en: "Who am I speaking with, please?", ko: "누구와 통화하는 건가요?" }] }, { type: "gram", typeLabel: "문법", head: "간접의문문 (Indirect question)", body: "may I ask 뒤에는 의문문이 '주어+동사' 평서문 어순으로 바뀝니다. 'who is it'이 아니라 'who it is' 순서. 정중함의 핵심 문법입니다.", ex: [{ en: "Could you tell me where it is?", ko: "어디인지 알려주시겠어요?" }, { en: "Do you know what time it starts?", ko: "몇 시에 시작하는지 아세요?" }] }] } },
+          { en: "Sorry, could I get your name again?", ko: "죄송한데 성함을 다시 여쭤봐도 될까요?" },
+          { en: "Apologies — which company are you calling from?", ko: "죄송합니다, 어느 회사에서 연락 주신 건가요?" },
+        ]
+      }
+    ],
+    tips: [
+      { type: '', ico: '🎯', body: "<b>이름은 천천히.</b> 'Dohyun Cho'를 또박또박. 외국인은 한국 이름을 한 번에 못 알아듣는 경우가 많아서, 첫 인사부터 명확히 발음하면 통화 전체가 편해집니다." },
+      { type: 'warn', ico: '⏱️', body: "받자마자 긴장해서 빨라지기 쉽습니다. <b>첫 문장은 의식적으로 느리게.</b> 속도는 그 다음부터 자연스럽게 맞춰집니다." }
+    ]
+  },
+  {
+    id: 'schedule',
+    tag: 'STEP 2 · 핵심',
+    tagClass: '',
+    title: 'Scheduling',
+    ko: '일정 조율 본론 · 콜의 핵심',
+    desc: '상대가 가능한 날짜를 물어봅니다. 날짜 제안 → 시차 확인 → 면접 방식 확인 순서로. 시차 한 문장이 의외로 결정적입니다.',
+    blocks: [
+      {
+        when: '날짜를 제안할 때',
+        situ: '"언제 가능하세요?" 라고 물으면',
+        situEn: 'They ask about your availability',
+        lines: [
+          { en: "I'm available on most weekdays. Would Tuesday or Thursday next week work?", ko: "평일 대부분 가능합니다. 다음 주 화요일이나 목요일 괜찮으실까요?", primary: true, note: { points: [{ type: "word", typeLabel: "단어", head: "available", body: "'시간이 되는, 가능한'. 일정 조율의 핵심 단어입니다. 사람한테 쓰면 '시간이 비는', 물건/방에 쓰면 '이용 가능한'. 발음은 어-<b>베이</b>-러-블 (강세 둘째).", ex: [{ en: "Are you available on Friday?", ko: "금요일에 시간 되세요?" }, { en: "I'm not available that day.", ko: "그날은 시간이 안 됩니다." }] }, { type: "idiom", typeLabel: "관용", head: "Would ~ work (for you)?", body: "'~가 괜찮을까요/되실까요?' 일정을 제안할 때 가장 부드러운 표현. work가 '(일정이) 맞다'는 뜻으로 쓰입니다. Does Tuesday work? = 화요일 괜찮아요?", ex: [{ en: "Would 3 PM work for you?", ko: "오후 3시 괜찮으세요?" }, { en: "Friday doesn't work for me, sorry.", ko: "금요일은 안 돼요, 죄송해요." }] }] } },
+          { en: "I'm flexible. What dates do you have in mind?", ko: "저는 유연합니다. 어떤 날짜를 생각하고 계신가요?" },
+          { en: "Mornings work best for me. Would that be possible?", ko: "오전이 가장 좋습니다. 가능할까요?" },
+          { en: "I can make myself available whenever suits the interviewers.", ko: "면접관분들 일정에 맞춰 시간을 낼 수 있습니다." },
+        ]
+      },
+      {
+        when: '상대가 날짜를 주면',
+        situ: '특정 날짜·시간을 제시할 때',
+        situEn: 'They propose a specific slot',
+        lines: [
+          { en: "Let me check… Yes, that works for me.", ko: "확인해보겠습니다… 네, 가능합니다.", primary: true },
+          { en: "That sounds good. I'll make a note of it.", ko: "좋습니다. 메모해두겠습니다." },
+          { en: "Perfect, that date works well for me.", ko: "완벽합니다, 그 날짜 좋습니다." },
+          { en: "Could we do a bit later in the day instead?", ko: "혹시 그날 좀 더 늦은 시간으로 할 수 있을까요?" },
+        ]
+      },
+      {
+        when: '시차 확인 (꼭!)',
+        situ: '시간을 정할 때 — 한국·중국 1시간 차',
+        situEn: 'Confirming the time zone',
+        lines: [
+          { en: "Just to confirm — is that Korea time or China time? There's a one-hour difference.", ko: "확인차 여쭤봅니다. 그게 한국 시간인가요, 중국 시간인가요? 1시간 차이가 있어서요.", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "Just to confirm, ~", body: "'확인차 / 확실히 하자면'. 무언가를 되짚어 확인할 때 문장 앞에 붙이는 쿠션 표현. 따지는 느낌 없이 정중하게 확인할 수 있습니다.", ex: [{ en: "Just to confirm, the meeting is online?", ko: "확인차, 회의는 온라인이죠?" }, { en: "Just to be sure, you said the 15th?", ko: "확실히 하자면, 15일이라고 하셨죠?" }] }, { type: "gram", typeLabel: "문법", head: "There's a one-hour difference", body: "'~의 차이가 있다'는 There is a ~ difference 구조. one-hour처럼 '숫자-단위'가 형용사로 쓰일 땐 단수(hour)에 하이픈을 씁니다. one-hour difference (O), one-hours (X).", ex: [{ en: "There's a two-hour delay.", ko: "2시간 지연이 있습니다." }, { en: "It's a 10-minute walk.", ko: "걸어서 10분 거리예요." }] }] } },
+          { en: "Sorry, could you confirm the time zone for that?", ko: "죄송한데 그 시간이 어느 시간대인지 확인해주시겠어요?" },
+          { en: "So that's 3 PM Korea time — is that right?", ko: "그러면 한국 시간 오후 3시인 거죠, 맞나요?" },
+          { en: "I'm based in Korea, so I just want to make sure we're aligned on the time.", ko: "제가 한국에 있어서, 시간을 정확히 맞추고 싶습니다." },
+        ]
+      },
+      {
+        when: '면접 방식 확인',
+        situ: '화상/대면, 플랫폼 확인',
+        situEn: 'Format & platform',
+        lines: [
+          { en: "Could you let me know if the interview will be online or in person?", ko: "면접이 화상인가요, 대면인가요?", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "in person", body: "'직접, 대면으로'. 온라인의 반대말로 면접·회의에서 필수. online vs in person이 짝꿍입니다. 'face to face'도 비슷하지만 in person이 더 격식 있습니다.", ex: [{ en: "I'd prefer to meet in person.", ko: "직접 뵙는 게 더 좋습니다." }, { en: "Will it be in person or remote?", ko: "대면인가요, 원격인가요?" }] }, { type: "gram", typeLabel: "문법", head: "let me know if ~ (~인지 알려주세요)", body: "if가 '~인지 아닌지(whether)'의 뜻으로 쓰인 명사절입니다. '만약'이 아닙니다. let me know if it works = 되는지 알려주세요.", ex: [{ en: "Let me know if you can make it.", ko: "올 수 있는지 알려주세요." }, { en: "Tell me if this is okay.", ko: "이게 괜찮은지 말해주세요." }] }] } },
+          { en: "Will this be a video call or a phone interview?", ko: "화상 통화인가요, 전화 면접인가요?" },
+          { en: "Which platform will we use — Teams, Zoom, or something else?", ko: "어떤 플랫폼을 쓰나요 — Teams, Zoom, 아니면 다른 건가요?" },
+          { en: "Should I expect a meeting link by email?", ko: "이메일로 미팅 링크를 받게 되나요?" },
+        ]
+      },
+      {
+        when: '소요 시간·면접관 확인',
+        situ: '얼마나 걸리는지, 누구와 하는지',
+        situEn: 'Duration & who you meet',
+        lines: [
+          { en: "About how long should I expect the interview to take?", ko: "면접은 대략 얼마나 걸릴까요?", primary: true },
+          { en: "May I ask who I'll be speaking with?", ko: "누구와 면접을 보게 되는지 여쭤봐도 될까요?" },
+          { en: "Will it be a technical interview or more of a general one?", ko: "기술 면접인가요, 아니면 일반 면접에 가깝나요?" },
+        ]
+      }
+    ],
+    tips: [
+      { type: 'crit', ico: '🕐', body: "<b>시차 확인은 반드시.</b> 한국은 중국보다 1시간 빠릅니다 (한국 오후 3시 = 중국 오후 2시). 면접 시간을 착각하는 사고가 실제로 가장 흔합니다. 이 한 문장이 사고를 막고, 동시에 꼼꼼한 사람이라는 인상을 줍니다." },
+      { type: '', ico: '✍️', body: "<b>받아 적으세요.</b> 통화 중 날짜·시간·플랫폼을 메모하면서 \"Let me write that down\"이라고 말하면 자연스럽습니다. 끝에 한 번 더 복창해 확인하면 완벽합니다." }
+    ]
+  },
+  {
+    id: 'justincase',
+    tag: 'STEP 3 · 만일 대비',
+    tagClass: '',
+    title: 'Just in Case',
+    ko: '가벼운 질문이 끼어들 때',
+    desc: '일정 콜이지만 HR이 이 정도는 물을 수 있습니다. 깊은 답변은 필요 없고, 짧고 자신 있게.',
+    blocks: [
+      {
+        when: '영어 가능 여부',
+        situ: '"면접은 영어로 진행됩니다, 괜찮으세요?"',
+        situEn: '"The interview will be in English — is that okay?"',
+        lines: [
+          { en: "Yes, that's fine. I'm comfortable communicating in English for work.", ko: "네, 괜찮습니다. 업무상 영어로 소통하는 데 익숙합니다.", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "be comfortable -ing", body: "'~하는 게 편하다/익숙하다'. 능력을 겸손하면서도 자신 있게 표현. 'I can speak English'보다 부드럽고 성숙하게 들립니다. 전치사 in 뒤에 동명사.", ex: [{ en: "I'm comfortable working under pressure.", ko: "압박 속에서 일하는 게 익숙합니다." }, { en: "She's comfortable speaking in public.", ko: "그녀는 사람들 앞에서 말하는 게 편합니다." }] }] } },
+          { en: "Absolutely. I use English regularly in my current role.", ko: "물론입니다. 현재 업무에서도 영어를 자주 씁니다." },
+          { en: "Yes, no problem at all. I'm happy to proceed in English.", ko: "네, 전혀 문제없습니다. 영어로 진행해도 좋습니다." },
+        ]
+      },
+      {
+        when: '합류 가능 시점',
+        situ: '"언제부터 합류 가능하세요?"',
+        situEn: '"When could you start?"',
+        lines: [
+          { en: "I'm currently employed, so I'd need about a month for the notice period.", ko: "현재 재직 중이라, 인수인계로 한 달 정도 필요합니다.", primary: true, note: { points: [{ type: "word", typeLabel: "단어", head: "notice period", body: "'(퇴사 전) 통보 기간 / 인수인계 기간'. 이직 대화의 필수 용어. 현 직장에 사직을 알리고 마무리하는 기간을 뜻합니다. give notice = 사직을 통보하다.", ex: [{ en: "I have a one-month notice period.", ko: "제 인수인계 기간은 한 달입니다." }, { en: "I need to give two weeks' notice.", ko: "2주 전 통보가 필요합니다." }] }, { type: "gram", typeLabel: "문법", head: "I'd need (= I would need)", body: "would는 '~할 것이다'가 아니라, 가정적·완곡한 '~일 것 같다'. 단정적인 I need보다 부드럽습니다. 면접·협상에서 자주 쓰는 공손체입니다.", ex: [{ en: "I'd say about four weeks.", ko: "4주 정도일 것 같습니다." }, { en: "That would be great.", ko: "그럼 정말 좋겠습니다." }] }] } },
+          { en: "I'd need to give notice at my current company — roughly four weeks.", ko: "현 직장에 통보가 필요해서, 대략 4주 정도입니다." },
+          { en: "I could start within a month of receiving an offer.", ko: "오퍼를 받으면 한 달 내로 시작할 수 있습니다." },
+        ]
+      },
+      {
+        when: '현재 재직 여부',
+        situ: '"지금 일하고 계신가요?"',
+        situEn: '"Are you currently working?"',
+        lines: [
+          { en: "Yes, I'm currently working as a Field Service Engineer.", ko: "네, 현재 필드 서비스 엔지니어로 일하고 있습니다.", primary: true },
+          { en: "Yes, I'm still in my current position.", ko: "네, 현재 직장에 재직 중입니다." },
+          { en: "That's right — I'm employed and exploring new opportunities.", ko: "맞습니다, 재직 중이며 새로운 기회를 찾고 있습니다." },
+        ]
+      },
+      {
+        when: '연락처·이메일 확인',
+        situ: '"이메일/번호가 ~ 맞나요?"',
+        situEn: 'Confirming your contact details',
+        lines: [
+          { en: "Yes, that's correct. You can also reach me by email anytime.", ko: "네, 맞습니다. 이메일로도 언제든 연락 주셔도 됩니다.", primary: true },
+          { en: "That's right. Let me confirm — it's d, o, h, y, u, n...", ko: "맞습니다. 확인할게요 — d, o, h, y, u, n…" },
+          { en: "Correct. Would you like me to spell out my email to be sure?", ko: "맞습니다. 확실하게 이메일 철자를 불러드릴까요?" },
+        ]
+      }
+    ],
+    tips: [
+      { type: '', ico: '💡', body: "<b>한 달(notice period)은 예시입니다.</b> 도현님 실제 상황에 맞게 숫자만 바꾸세요. 외국계는 보통 4주~6주 인수인계를 당연하게 받아들입니다." },
+      { type: 'warn', ico: '🚫', body: "이 단계에서 이직 사유를 길게 설명할 필요는 없습니다. 깊은 질문은 실제 면접에서. 여기선 <b>짧고 긍정적으로</b> 끊는 게 프로페셔널합니다." }
+    ]
+  },
+  {
+    id: 'clarify',
+    tag: 'STEP 4 · 가장 중요',
+    tagClass: 'crit',
+    title: 'Clarification',
+    ko: '못 알아들었을 때 — 폰콜의 생명줄',
+    desc: '전화는 얼굴이 안 보여서 반드시 한 번은 못 알아듣습니다. 되묻는 건 실례가 아니라 정확히 확인하려는 태도. 이 표현들만 입에 붙어도 콜 전체를 끌고 갈 수 있습니다.',
+    blocks: [
+      {
+        when: '다시 말해달라고',
+        situ: '한 번 더 듣고 싶을 때',
+        situEn: 'Ask them to repeat',
+        lines: [
+          { en: "Sorry, could you say that again, please?", ko: "죄송한데 다시 한번 말씀해주시겠어요?", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "Could you ~, please? (정중한 요청)", body: "전화에서 가장 안전한 요청 형태. Can you보다 Could you가 더 공손합니다. 끝에 please를 붙이면 완성. 되묻기는 전혀 실례가 아니니 적극 쓰세요.", ex: [{ en: "Could you repeat that, please?", ko: "다시 말씀해주시겠어요?" }, { en: "Could you hold on, please?", ko: "잠시만 기다려 주시겠어요?" }] }, { type: "phrase", typeLabel: "구문", head: "대체 표현 모음", body: "같은 '다시 말해달라'도 상황 따라: <b>Sorry?</b> (짧게) / <b>Come again?</b> (캐주얼) / <b>I didn't catch that.</b> (못 알아들었어요) / <b>Pardon?</b> (격식).", ex: [{ en: "Sorry, I didn't catch that.", ko: "죄송해요, 못 알아들었어요." }, { en: "Pardon me?", ko: "뭐라고 하셨죠? (정중)" }] }] } },
+          { en: "I'm sorry, I didn't quite catch that.", ko: "죄송합니다, 제대로 못 들었습니다." },
+          { en: "Would you mind repeating that?", ko: "다시 말씀해주실 수 있을까요?" },
+          { en: "Sorry, the line cut out for a second — could you repeat?", ko: "죄송해요, 잠깐 소리가 끊겼어요 — 다시 말씀해주시겠어요?" },
+        ]
+      },
+      {
+        when: '천천히 말해달라고',
+        situ: '상대가 너무 빠를 때',
+        situEn: 'Ask them to slow down',
+        lines: [
+          { en: "Could you speak a little more slowly, please?", ko: "조금만 천천히 말씀해주시겠어요?", primary: true },
+          { en: "Sorry, could you slow down just a bit?", ko: "죄송한데 조금만 천천히 해주실 수 있나요?" },
+          { en: "I want to make sure I get this right — could you go a little slower?", ko: "정확히 듣고 싶어서요 — 조금 천천히 해주시겠어요?" },
+        ]
+      },
+      {
+        when: '이해 확인',
+        situ: '내가 이해한 게 맞는지',
+        situEn: 'Confirm your understanding',
+        lines: [
+          { en: "Let me make sure I understand — you mean Thursday at 2 PM, right?", ko: "제가 이해한 게 맞는지 확인할게요 — 목요일 오후 2시 말씀이신 거죠?", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "Let me make sure ~ (확인 좀 할게요)", body: "들은 내용을 되짚어 확인하는 'read-back' 표현. 전화에서 날짜·시간을 100% 맞추는 최강 도구입니다. make sure = 확실히 하다.", ex: [{ en: "Let me make sure I have this right.", ko: "제대로 들었는지 확인할게요." }, { en: "Just making sure we're on the same page.", ko: "서로 같은 이해인지 확인차요." }] }, { type: "gram", typeLabel: "문법", head: "부가의문문 ~, right?", body: "문장 끝 ', right?'는 '~ 맞죠?'로 가볍게 확인하는 장치. 정식 부가의문문(isn't it?)보다 쉽고 회화적입니다. you mean X, right? 패턴을 통째로 외우세요.", ex: [{ en: "You're coming, right?", ko: "오시는 거 맞죠?" }, { en: "It's the 15th, right?", ko: "15일 맞죠?" }] }] } },
+          { en: "So, if I understood correctly, the interview is online — is that right?", ko: "제가 제대로 이해했다면, 면접은 화상으로 진행되는 거죠 — 맞나요?" },
+          { en: "Just to be clear, you'd like me to wait for an email — correct?", ko: "확실히 하자면, 이메일을 기다리면 되는 거죠 — 맞나요?" },
+        ]
+      },
+      {
+        when: '철자·숫자 확인',
+        situ: '이메일·이름·번호 등',
+        situEn: 'Spelling & numbers',
+        lines: [
+          { en: "Could you spell that out for me, please?", ko: "철자를 불러주시겠어요?", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "spell ~ out", body: "'한 글자씩 철자를 불러주다'. 이메일·이름·지명을 확인할 때 필수. out이 '끝까지 다' 펼친다는 뉘앙스. spell out my name = 이름 철자를 불러주다.", ex: [{ en: "Could you spell your last name?", ko: "성을 철자로 불러주시겠어요?" }, { en: "Let me spell it out for you.", ko: "제가 철자를 불러드릴게요." }] }, { type: "word", typeLabel: "단어", head: "숫자 혼동 주의: -teen vs -ty", body: "전화에선 13(thir<b>teen</b>)과 30(<b>thir</b>ty)이 잘 안 들립니다. 강세 위치가 다르니(teen은 뒤, ty는 앞), 헷갈리면 'one-five'처럼 숫자를 하나씩 부르세요.", ex: [{ en: "Was that fifteen or fifty?", ko: "15였나요 50이었나요?" }, { en: "Fifteen — one, five.", ko: "15요 — 1, 5." }] }] } },
+          { en: "Sorry, was that fifteen or fifty?", ko: "죄송한데, 15였나요 50이었나요?" },
+          { en: "Let me read that back to you to confirm.", ko: "확인을 위해 제가 다시 읽어드릴게요." },
+        ]
+      },
+      {
+        when: '잠깐 시간 벌기',
+        situ: '생각할 시간이 필요할 때',
+        situEn: 'Buy a moment to think',
+        lines: [
+          { en: "That's a good question — let me think for a second.", ko: "좋은 질문이네요 — 잠깐 생각해보겠습니다.", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "시간 버는 표현 (Filler)", body: "바로 답이 안 떠올라도 침묵 대신 이런 '완충' 표현을 쓰면 자연스럽고 침착해 보입니다. 원어민도 항상 씁니다. 무음보다 훨씬 프로페셔널합니다.", ex: [{ en: "Let me think for a moment.", ko: "잠깐 생각해볼게요." }, { en: "That's a great point. Give me a second.", ko: "좋은 지적이네요. 잠시만요." }] }] } },
+          { en: "Give me just a moment to check my calendar.", ko: "일정 확인할 시간을 잠깐 주세요." },
+          { en: "Let me just grab my schedule — one second.", ko: "일정표 좀 볼게요 — 잠시만요." },
+        ]
+      }
+    ],
+    tips: [
+      { type: 'crit', ico: '🔑', body: "<b>되묻기는 실력 부족이 아닙니다.</b> 원어민끼리도 전화에서는 \"Sorry?\" \"Come again?\"을 수없이 씁니다. 모르고 넘어가서 날짜를 틀리는 게 진짜 실수예요. 당당하게 되물으세요." },
+      { type: '', ico: '🎧', body: "<b>\"이해 확인\" 표현이 가장 강력합니다.</b> 들은 내용을 다시 말해서 확인하면(read-back), 못 알아들어도 정보를 100% 맞출 수 있고 꼼꼼한 인상까지 줍니다. 날짜·시간엔 무조건 이걸 쓰세요." }
+    ]
+  },
+  {
+    id: 'closing',
+    tag: 'STEP 5',
+    tagClass: '',
+    title: 'Closing',
+    ko: '통화 마무리 · 깔끔하게',
+    desc: '일정이 정해지면 합의 내용을 복창하고, 감사 인사로 끝냅니다. 마무리가 깔끔하면 프로페셔널한 여운이 남습니다.',
+    blocks: [
+      {
+        when: '합의 내용 복창',
+        situ: '정해진 일정 재확인',
+        situEn: 'Recap the agreed details',
+        lines: [
+          { en: "So, just to confirm — the interview is on Thursday at 2 PM, via Teams. Is that correct?", ko: "정리하면, 면접은 목요일 오후 2시에 Teams로 진행되는 거죠. 맞나요?", primary: true, note: { points: [{ type: "word", typeLabel: "단어", head: "via", body: "'~을 통해, ~로'. 수단·경로를 나타내는 격식 전치사. via Teams = Teams로, via email = 이메일로. 발음은 '<b>바</b>이-어' 또는 '<b>비</b>-어' 둘 다 가능.", ex: [{ en: "I'll send it via email.", ko: "이메일로 보내드리겠습니다." }, { en: "We'll meet via video call.", ko: "화상 통화로 만나겠습니다." }] }, { type: "phrase", typeLabel: "구문", head: "So, just to confirm — ~. Is that correct?", body: "마무리 복창의 황금 틀. 앞에 So로 정리 신호를 주고, 합의 내용을 나열한 뒤, Is that correct?로 마침표. 이 틀 하나면 어떤 통화도 안전하게 끝납니다.", ex: [{ en: "Just to confirm, we're set for Monday?", ko: "확인차, 월요일로 정해진 거죠?" }, { en: "Is that correct?", ko: "맞나요?" }] }] } },
+          { en: "Let me recap — Thursday, 2 PM Korea time, online. Did I get that right?", ko: "정리할게요 — 목요일 한국 시간 오후 2시, 화상. 맞게 들었나요?" },
+          { en: "Great, so I'll expect the meeting link by email before then.", ko: "좋습니다, 그 전에 이메일로 미팅 링크를 받는 거죠." },
+        ]
+      },
+      {
+        when: '감사 인사',
+        situ: '일정 잡아준 것에 대해',
+        situEn: 'Thank them',
+        lines: [
+          { en: "Thank you so much for arranging this. I look forward to the interview.", ko: "일정 잡아주셔서 정말 감사합니다. 면접 기대하고 있겠습니다.", primary: true, note: { points: [{ type: "idiom", typeLabel: "관용", head: "look forward to + 명사/동명사", body: "'~을 기대하다'. to 뒤에 동사원형이 아니라 <b>명사/동명사(-ing)</b>가 오는 게 함정! to부정사 아닙니다. 마무리 인사로 격식 있게 쓰입니다.", ex: [{ en: "I look forward to hearing from you.", ko: "연락 기다리겠습니다." }, { en: "I look forward to meeting you.", ko: "뵙기를 기대합니다." }] }, { type: "word", typeLabel: "단어", head: "arrange", body: "'(일정·자리를) 마련하다, 준비하다'. arrange a meeting = 회의를 잡다. 일정 조율을 도와준 상대에게 감사할 때 딱 맞는 동사입니다.", ex: [{ en: "Thank you for arranging the call.", ko: "통화 잡아주셔서 감사합니다." }, { en: "I'll arrange everything.", ko: "제가 다 준비하겠습니다." }] }] } },
+          { en: "Thanks for setting this up — I appreciate it.", ko: "준비해주셔서 감사합니다 — 정말 고맙습니다." },
+          { en: "I really appreciate your help with the scheduling.", ko: "일정 조율 도와주셔서 진심으로 감사합니다." },
+        ]
+      },
+      {
+        when: '추가 안내 확인',
+        situ: '내가 준비할 게 있는지',
+        situEn: 'Anything you should prepare',
+        lines: [
+          { en: "Is there anything I should prepare beforehand?", ko: "미리 준비해야 할 것이 있을까요?", primary: true },
+          { en: "Should I bring or send any documents in advance?", ko: "미리 보내거나 준비할 서류가 있나요?" },
+          { en: "Please let me know if you need anything else from me.", ko: "제게 더 필요한 게 있으면 알려주세요." },
+        ]
+      },
+      {
+        when: '전화 끊기',
+        situ: '마지막 작별 인사',
+        situEn: 'Sign off',
+        lines: [
+          { en: "Thank you again. Have a great day. Goodbye.", ko: "다시 한번 감사합니다. 좋은 하루 보내세요. 안녕히 계세요.", primary: true },
+          { en: "Thanks, and I look forward to hearing from you. Take care.", ko: "감사합니다, 연락 기다리겠습니다. 잘 지내세요." },
+          { en: "Great, thank you for your time. Bye for now.", ko: "좋습니다, 시간 내주셔서 감사합니다. 이만 끊겠습니다." },
+        ]
+      }
+    ],
+    tips: [
+      { type: '', ico: '✅', body: "<b>복창은 마지막 안전장치입니다.</b> 끊기 전 날짜·시간·방식을 한 번 더 말하면, 통화 중 놓친 게 있어도 여기서 잡힙니다. 상대도 안심하고요." },
+      { type: '', ico: '😊', body: "<b>끝인사는 미소 띤 톤으로.</b> 전화는 표정이 안 보여도 목소리에 미소가 묻어납니다. 마지막 \"Have a great day\"를 밝게 끝내면 좋은 여운이 남습니다." }
+    ]
+  }
+];
+
+// Extra reference content (appended as final pseudo-section)
+const EXTRA = {
+  id: 'extra',
+  tag: '부록',
+  title: 'Extra Toolkit',
+  ko: '알아두면 든든한 추가 자료',
+  desc: '발음·날짜 표현·전화 매너·돌발 상황까지. 실전에서 한 번씩 꺼내 쓰게 됩니다.'
+};
+
+// ============ 10 DIALOGUE SCENARIOS ============
+const DIALOGUES = [
+  {
+    title: '기본 일정 잡기',
+    sub: '가장 흔한 표준 흐름',
+    turns: [
+      { s: 'them', t: "Hello, am I speaking with Dohyun Cho? This is Li Wei from Roche Diagnostics, calling from the China office.", k: "여보세요, 조도현 님이신가요? 저는 로슈 진단의 Li Wei이고, 중국 지사에서 연락드립니다." },
+      { s: 'you', t: "Yes, this is Dohyun speaking. Thank you for calling — I've been expecting your call.", k: "네, 도현입니다. 전화 주셔서 감사합니다 — 기다리고 있었습니다.", note: { points: [{ type: "gram", typeLabel: "문법", head: "I've been expecting your call (현재완료진행)", body: "have been -ing는 '(쭉) ~해오고 있었다'. 과거부터 지금까지 이어진 상태를 나타냅니다. expect(예상하다)와 함께 쓰면 '연락 올 줄 알고 기다리고 있었다'는 따뜻한 뉘앙스가 됩니다.", ex: [{ en: "I've been waiting for this.", ko: "이걸 기다려 왔어요." }, { en: "We've been expecting you.", ko: "오실 줄 알고 있었습니다." }] }] } },
+      { s: 'them', t: "Great. I'm calling to arrange your interview. Could you let me know your availability for next week?", k: "좋습니다. 면접 일정을 잡으려고 연락드렸어요. 다음 주에 가능한 시간을 알려주시겠어요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I'm calling to ~ (~하려고 전화드렸어요)", body: "전화 건 목적을 밝히는 표준 표현. I'm calling to + 동사원형 = ~하려고 연락드렸습니다. 담당자가 용건을 꺼낼 때 자주 씁니다.", ex: [{ en: "I'm calling to confirm your booking.", ko: "예약 확인차 전화드렸어요." }, { en: "I'm calling about the job posting.", ko: "채용 공고 관련해 전화드렸어요." }] }, { type: "word", typeLabel: "단어", head: "availability (가능한 시간/일정)", body: "available(가능한)의 명사형. '시간이 되는 정도'를 뜻합니다. your availability = 당신이 가능한 시간. 일정 조율 대화의 핵심 단어입니다.", ex: [{ en: "Let me know your availability.", ko: "가능한 시간 알려주세요." }, { en: "I have limited availability this week.", ko: "이번 주는 시간이 빠듯해요." }] }] } },
+      { s: 'you', t: "I'm available on most weekdays. Would Tuesday or Thursday work for the interviewers?", k: "평일 대부분 가능합니다. 화요일이나 목요일이 면접관분들께 괜찮을까요?" },
+      { s: 'them', t: "Thursday works well. Shall we say 2 PM?", k: "목요일 좋습니다. 오후 2시로 할까요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Shall we say ~? (~로 할까요?)", body: "시간·금액 등을 정할 때 쓰는 정중한 제안 표현. '2시로 정할까요?'. say가 '(잠정적으로) 정하다'는 뉘앙스로 쓰입니다.", ex: [{ en: "Shall we say Friday, then?", ko: "그럼 금요일로 할까요?" }, { en: "Shall we say 50 dollars?", ko: "50달러로 할까요?" }] }] } },
+      { s: 'you', t: "Let me check my calendar… Yes, Thursday at 2 works. Just to confirm — is that Korea time or China time? There's a one-hour difference.", k: "일정 확인할게요… 네, 목요일 2시 가능합니다. 확인차 — 한국 시간인가요 중국 시간인가요? 1시간 차이가 있어서요.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Thursday at 2 works (works = 일정이 맞다)", body: "work가 사람이 아니라 '일정·날짜'를 주어로 쓰면 '(시간이) 맞다, 괜찮다'는 뜻. Thursday works = 목요일 괜찮아요. 회화에서 매우 자주 씁니다.", ex: [{ en: "Does 5 PM work?", ko: "5시 괜찮아요?" }, { en: "Monday works better for me.", ko: "월요일이 더 좋아요." }] }, { type: "phrase", typeLabel: "구문", head: "Let me check… (잠깐 확인할게요)", body: "Let me + 동사원형 = '제가 ~할게요'. 일정·자료를 확인하며 시간을 버는 자연스러운 표현. 말줄임표(…)는 실제로 잠깐 뜸 들이는 느낌입니다.", ex: [{ en: "Let me check and get back to you.", ko: "확인하고 다시 알려드릴게요." }, { en: "Let me see…", ko: "어디 보자…" }] }] } },
+      { s: 'them', t: "Good point — let's make it 2 PM Korea time.", k: "좋은 지적이네요 — 한국 시간 오후 2시로 하죠.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Good point (좋은 지적이에요)", body: "상대의 말이 일리 있을 때 인정하는 표현. 시차 확인처럼 상대가 중요한 점을 짚었을 때 자연스럽게 나옵니다.", ex: [{ en: "That's a good point.", ko: "좋은 지적이네요." }, { en: "Good point, I hadn't thought of that.", ko: "맞아요, 그건 생각 못 했네요." }] }, { type: "idiom", typeLabel: "관용", head: "let's make it ~ (~로 하죠/정하죠)", body: "make it = '(약속·시간을) 정하다'. let's make it 2 PM = 2시로 하죠. 일정을 확정 지을 때 쓰는 회화 표현입니다.", ex: [{ en: "Let's make it Monday.", ko: "월요일로 하죠." }, { en: "Can we make it later?", ko: "좀 더 늦게 할 수 있을까요?" }] }] } },
+      { s: 'you', t: "Perfect, Thursday at 2 PM Korea time. I'll make a note of it. Will the interview be online or in person?", k: "좋습니다, 목요일 한국 시간 2시. 메모해둘게요. 면접은 화상인가요 대면인가요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "make a note of it (메모해두다)", body: "note를 명사로 써서 '~을 적어두다'. make a note of + 대상. 일정·정보를 받아 적겠다는 뜻으로 통화에서 신뢰감을 줍니다.", ex: [{ en: "I'll make a note of your number.", ko: "번호 적어둘게요." }, { en: "Make a note of the date.", ko: "날짜를 메모해 두세요." }] }] } },
+      { s: 'them', t: "It'll be online, via Microsoft Teams. I'll send the link by email.", k: "온라인으로, Microsoft Teams를 통해 진행됩니다. 링크는 이메일로 보내드릴게요." },
+      { s: 'you', t: "Sounds good. Thank you so much for arranging this — I look forward to it.", k: "좋습니다. 일정 잡아주셔서 감사합니다 — 기대하고 있겠습니다." },
+    ]
+  },
+  {
+    title: '시차 혼선 정리',
+    sub: '시간대가 헷갈릴 때',
+    turns: [
+      { s: 'them', t: "So we've scheduled your interview for 10 AM on Wednesday.", k: "그래서 면접을 수요일 오전 10시로 잡았습니다.", note: { points: [{ type: "gram", typeLabel: "문법", head: "we've scheduled (현재완료 — 방금 완료된 일)", body: "have + p.p.는 '막 ~했다'. 방금 일정을 잡은 결과가 지금 유효함을 나타냅니다. schedule A for 시간 = A를 ~로 잡다.", ex: [{ en: "I've booked the room.", ko: "방을 예약해 뒀어요." }, { en: "We've arranged everything.", ko: "다 준비해 뒀습니다." }] }] } },
+      { s: 'you', t: "Thank you. Could I just confirm the time zone? I want to make sure we're aligned — I'm based in Korea.", k: "감사합니다. 시간대만 확인할게요. 제가 한국에 있어서 정확히 맞추고 싶습니다." },
+      { s: 'them', t: "Ah, that's 10 AM China time.", k: "아, 그건 중국 시간으로 오전 10시예요." },
+      { s: 'you', t: "Got it. So that would be 11 AM Korea time, since Korea is one hour ahead — is that right?", k: "알겠습니다. 그럼 한국 시간 11시겠네요, 한국이 1시간 빠르니까 — 맞나요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Got it (알겠습니다 / 이해했어요)", body: "'I got it'의 줄임. 상대 말을 이해했음을 가볍게 확인하는 만능 표현. Understood보다 캐주얼하고 자연스럽습니다.", ex: [{ en: "Got it, thanks.", ko: "알겠어요, 고마워요." }, { en: "Got it — I'll do that.", ko: "이해했어요 — 그렇게 할게요." }] }, { type: "word", typeLabel: "단어", head: "ahead (시간상 앞선 / 빠른)", body: "시차를 말할 때 '~보다 빠르다'는 ahead, '느리다'는 behind. Korea is one hour ahead of China = 한국이 중국보다 1시간 빠르다.", ex: [{ en: "Tokyo is ahead of London.", ko: "도쿄가 런던보다 빠릅니다." }, { en: "We're two hours behind.", ko: "우리가 2시간 느려요." }] }] } },
+      { s: 'them', t: "Exactly, 11 AM your time.", k: "맞아요, 그쪽 시간으로 오전 11시입니다." },
+      { s: 'you', t: "Perfect. And just so I'm prepared, should I join a few minutes early?", k: "좋습니다. 준비 차원에서, 몇 분 일찍 접속하는 게 좋을까요?", note: { points: [{ type: "phrase", typeLabel: "구문", head: "just so I'm prepared (준비 차원에서)", body: "just so + 주어 + 동사 = '~하려고/~할 수 있게'. 목적을 부드럽게 덧붙이는 표현. 질문 앞에 붙이면 '노파심에 묻는다'는 공손한 뉘앙스가 됩니다.", ex: [{ en: "Just so I know, when does it end?", ko: "참고로, 언제 끝나나요?" }, { en: "Just so we're clear, it's free?", ko: "확실히 하자면, 무료인가요?" }] }, { type: "idiom", typeLabel: "관용", head: "join (회의·통화에 접속/참여하다)", body: "온라인 미팅 맥락에서 join은 '참석하다'가 아니라 '(링크로) 접속하다'. join the call / join early = 통화에 들어가다 / 일찍 접속하다.", ex: [{ en: "Please join the meeting on time.", ko: "제시간에 회의에 들어와 주세요." }, { en: "I'll join from my laptop.", ko: "노트북으로 접속할게요." }] }] } },
+      { s: 'them', t: "Yes, joining five minutes early would be ideal.", k: "네, 5분 일찍 접속하시면 가장 좋습니다." },
+      { s: 'you', t: "Will do — I'll be ready at 10:55 Korea time. Thank you for clarifying; it's easy to mix that up.", k: "그렇게 하겠습니다 — 한국 시간 10시 55분에 준비하겠습니다. 확인해주셔서 감사합니다, 헷갈리기 쉬운 부분이라서요." },
+    ]
+  },
+  {
+    title: '면접관·소요 시간 묻기',
+    sub: '누구와, 얼마나',
+    turns: [
+      { s: 'them', t: "The interview is confirmed for Monday afternoon.", k: "면접이 월요일 오후로 확정됐습니다." },
+      { s: 'you', t: "Thank you. May I ask who I'll be speaking with, and roughly how long it should take?", k: "감사합니다. 누구와 면접을 보는지, 대략 얼마나 걸리는지 여쭤봐도 될까요?", note: { points: [{ type: "word", typeLabel: "단어", head: "roughly (대략, 얼추)", body: "about과 같은 '대략'이지만 더 회화적입니다. roughly how long = 대략 얼마나. 정확한 수치를 모를 때 부드럽게 묻거나 답할 수 있습니다.", ex: [{ en: "It's roughly an hour away.", ko: "대략 한 시간 거리예요." }, { en: "Roughly how much?", ko: "대략 얼마나요?" }] }, { type: "gram", typeLabel: "문법", head: "who I'll be speaking with (미래진행 간접의문문)", body: "will be -ing는 '(예정상) ~하고 있을 것이다'. 미래의 정해진 일을 부드럽게 표현합니다. 간접의문문이라 'who will I'가 아니라 'who I'll' 어순입니다.", ex: [{ en: "Who will I be meeting?", ko: "누구를 만나게 되나요?" }, { en: "I'll be working from home.", ko: "재택으로 일하게 될 거예요." }] }] } },
+      { s: 'them', t: "You'll meet the service manager first, then a senior engineer. It should take about an hour in total.", k: "먼저 서비스 매니저를 만나고, 그다음 시니어 엔지니어를 만나실 거예요. 전체적으로 한 시간 정도 걸립니다.", note: { points: [{ type: "gram", typeLabel: "문법", head: "It should take ~ (~정도 걸릴 거예요)", body: "should는 '(아마) ~일 것이다'라는 예상. '~해야 한다'가 아닙니다. It should take an hour = 한 시간쯤 걸릴 겁니다.", ex: [{ en: "It should be ready soon.", ko: "곧 준비될 거예요." }, { en: "That should work.", ko: "그럼 될 거예요." }] }, { type: "phrase", typeLabel: "구문", head: "in total (전부 합쳐서, 총)", body: "여러 항목을 합한 총량. an hour in total = 다 합쳐 한 시간. altogether와 비슷합니다.", ex: [{ en: "Five people in total.", ko: "총 다섯 명이요." }, { en: "That's $100 in total.", ko: "전부 합쳐 100달러입니다." }] }] } },
+      { s: 'you', t: "That's helpful, thank you. Will it be more of a technical interview, or a general one?", k: "도움이 되네요, 감사합니다. 기술 면접에 가깝나요, 일반 면접인가요?" },
+      { s: 'them', t: "A bit of both — some technical questions and some about your background.", k: "둘 다 조금씩이에요 — 기술 질문도 있고 경력에 관한 질문도 있습니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "a bit of both (둘 다 조금씩)", body: "두 선택지 중 '양쪽 다 조금'이라고 답하는 표현. A냐 B냐 물었을 때 '반반'이라는 뉘앙스로 자주 씁니다.", ex: [{ en: "Is it work or fun? A bit of both.", ko: "일이에요 취미예요? 둘 다 조금요." }, { en: "A little of both, really.", ko: "사실 둘 다 조금씩이에요." }] }, { type: "word", typeLabel: "단어", head: "background (경력, 배경)", body: "여기선 '학력·경력 등 이력'. your background = 당신의 경력. about your background = 경력에 관한 (질문).", ex: [{ en: "Tell me about your background.", ko: "경력에 대해 말해보세요." }, { en: "She has an engineering background.", ko: "그녀는 공학 배경이 있어요." }] }] } },
+      { s: 'you', t: "Understood. Is there anything I should send over beforehand?", k: "알겠습니다. 미리 보내드릴 게 있을까요?" },
+      { s: 'them', t: "No need, we have your resume. Just join the call on time.", k: "필요 없습니다, 이력서는 저희가 가지고 있어요. 시간 맞춰 접속만 해주세요." },
+      { s: 'you', t: "Will do. Thank you again for the details.", k: "그렇게 하겠습니다. 자세히 알려주셔서 감사합니다." },
+    ]
+  },
+  {
+    title: '못 알아들어 되묻기',
+    sub: '발음·숫자 확인',
+    turns: [
+      { s: 'them', t: "We'd like to schedule the interview for the fifteenth, at half past three.", k: "면접을 15일 3시 30분으로 잡고 싶습니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "half past three (3시 30분)", body: "영국식 시간 표현. half past + 시 = ~시 30분. half past three = 3시 30분. quarter past(15분), quarter to(15분 전)도 함께 알아두세요.", ex: [{ en: "half past seven", ko: "7시 30분" }, { en: "quarter to nine", ko: "9시 15분 전 (8시 45분)" }] }, { type: "phrase", typeLabel: "구문", head: "We'd like to ~ (~하고 싶습니다 — 정중)", body: "We would like to = '~하고자 합니다'. want보다 격식 있고 부드럽습니다. 비즈니스에서 요청·제안의 기본 표현입니다.", ex: [{ en: "We'd like to offer you the role.", ko: "그 자리를 제안드리고 싶습니다." }, { en: "I'd like to reschedule.", ko: "일정을 변경하고 싶어요." }] }] } },
+      { s: 'you', t: "Sorry, could you say that again, please? I want to make sure I get the date right.", k: "죄송한데 다시 말씀해주시겠어요? 날짜를 정확히 듣고 싶어서요." },
+      { s: 'them', t: "Sure — the fifteenth, at three thirty.", k: "네 — 15일, 3시 30분이요." },
+      { s: 'you', t: "Thank you. So that's the fifteenth — was that fifteen or fifty? I just want to be certain.", k: "감사합니다. 15일 — 15였나요 50이었나요? 확실히 하고 싶어서요.", note: { points: [{ type: "word", typeLabel: "단어", head: "fifteen vs fifty (강세로 구분)", body: "전화에서 가장 흔한 혼동. fif<b>TEEN</b>은 뒤에 강세, <b>FIF</b>ty는 앞에 강세. 안 들리면 'one-five'(1, 5)처럼 숫자를 하나씩 부르면 확실합니다.", ex: [{ en: "Thirteen or thirty?", ko: "13이요 30이요?" }, { en: "Fifty — five, zero.", ko: "50요 — 5, 0." }] }, { type: "idiom", typeLabel: "관용", head: "I want to be certain (확실히 하고 싶다)", body: "certain = sure보다 약간 격식 있는 '확실한'. be certain = 확신하다. 되물을 때 '노파심'을 정중하게 표현하는 쿠션입니다.", ex: [{ en: "I want to be sure I heard right.", ko: "제대로 들었는지 확실히 하고 싶어요." }, { en: "Just to be certain.", ko: "확실히 하자면요." }] }] } },
+      { s: 'them', t: "Fifteen, the one-five.", k: "15일이요, 일-오." },
+      { s: 'you', t: "Got it. Let me read that back — Wednesday the fifteenth, 3:30 PM. Is that correct?", k: "알겠습니다. 다시 확인할게요 — 수요일 15일, 오후 3시 30분. 맞나요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "read that back (들은 걸 되읽어 확인하다)", body: "read back = 받은 정보를 소리 내어 다시 읽어 확인하는 것. 날짜·번호·이메일 확인의 최강 도구입니다. let me read that back = 다시 확인할게요.", ex: [{ en: "Let me read the number back to you.", ko: "번호를 다시 불러 확인할게요." }, { en: "Can you read that back?", ko: "다시 한번 읽어주시겠어요?" }] }, { type: "word", typeLabel: "단어", head: "the fifteenth (서수 + 날짜)", body: "날짜는 서수(첫째, 둘째…)로 읽습니다. 15일 = the fifteenth. 쓸 때는 15th. 말할 때 the를 붙이는 게 자연스럽습니다.", ex: [{ en: "The meeting is on the third.", ko: "회의는 3일이에요." }, { en: "See you on the twenty-first.", ko: "21일에 봬요." }] }] } },
+      { s: 'them', t: "That's right.", k: "맞습니다." },
+      { s: 'you', t: "Perfect, thank you for your patience with that.", k: "좋습니다, 기다려주셔서 감사합니다." },
+    ]
+  },
+  {
+    title: '일정 변경 요청',
+    sub: '시간이 안 맞을 때',
+    turns: [
+      { s: 'them', t: "Would Friday morning at 9 AM work for you?", k: "금요일 오전 9시 괜찮으세요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Would ~ work for you? (~ 괜찮으세요?)", body: "일정을 제안하는 가장 정중한 형태. work가 '(시간이) 맞다'. for you를 붙여 '당신에게' 괜찮은지 묻습니다.", ex: [{ en: "Would next week work for you?", ko: "다음 주 괜찮으세요?" }, { en: "Does that work for you?", ko: "그게 괜찮으세요?" }] }] } },
+      { s: 'you', t: "I'd love to, but I have a work conflict that morning. Would it be possible to do the afternoon instead?", k: "그러고 싶지만 그날 오전에 업무 일정이 겹칩니다. 혹시 오후로 가능할까요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I'd love to, but ~ (그러고 싶지만)", body: "거절·변경을 부드럽게 시작하는 표현. 먼저 긍정(love to)을 보이고 but으로 사정을 댑니다. 직접 'No' 하지 않아 정중합니다.", ex: [{ en: "I'd love to, but I'm busy then.", ko: "그러고 싶은데 그땐 바빠요." }, { en: "I'd love to help, but I can't today.", ko: "돕고 싶지만 오늘은 안 돼요." }] }, { type: "word", typeLabel: "단어", head: "conflict (일정 겹침)", body: "'갈등'이 아니라 일정 맥락에선 '겹치는 일정'. a scheduling conflict / a work conflict = 일정이 겹침. 이직·면접 대화에서 유용합니다.", ex: [{ en: "I have a conflict at that time.", ko: "그 시간엔 일정이 겹쳐요." }, { en: "There's a scheduling conflict.", ko: "일정 충돌이 있어요." }] }, { type: "word", typeLabel: "단어", head: "instead (대신에)", body: "앞서 말한 것 대신 다른 것을 제안할 때 문장 끝에 붙입니다. the afternoon instead = (오전) 대신 오후로.", ex: [{ en: "Can we do Friday instead?", ko: "대신 금요일로 할까요?" }, { en: "Tea instead, please.", ko: "대신 차로 주세요." }] }] } },
+      { s: 'them', t: "Let me see… How about 3 PM?", k: "어디 보자… 오후 3시는 어떠세요?" },
+      { s: 'you', t: "That works much better for me, thank you. So Friday at 3 PM — Korea time, I assume?", k: "그게 훨씬 좋습니다, 감사합니다. 금요일 3시 — 한국 시간이죠?" },
+      { s: 'them', t: "Yes, Korea time. I'll update the calendar invite and resend it.", k: "네, 한국 시간이요. 캘린더 초대를 수정해서 다시 보내드릴게요.", note: { points: [{ type: "word", typeLabel: "단어", head: "calendar invite (캘린더 초대장)", body: "회의 일정을 담아 보내는 '캘린더 초대'. update the invite = 초대를 수정하다. 온라인 미팅 문화의 필수 용어입니다.", ex: [{ en: "I'll send a calendar invite.", ko: "캘린더 초대를 보낼게요." }, { en: "Accept the invite, please.", ko: "초대를 수락해 주세요." }] }] } },
+      { s: 'you', t: "Thank you. Could you also resend the meeting link to the same email?", k: "감사합니다. 미팅 링크도 같은 이메일로 다시 보내주시겠어요?", note: { points: [{ type: "word", typeLabel: "단어", head: "resend / re- 접두사 (다시 ~하다)", body: "re-는 '다시'를 뜻하는 접두사. resend(다시 보내다), reschedule(일정 다시 잡다), reconfirm(재확인하다). 동사 앞에 붙여 폭넓게 씁니다.", ex: [{ en: "Could you resend it?", ko: "다시 보내주시겠어요?" }, { en: "Let's reschedule for next week.", ko: "다음 주로 다시 잡죠." }] }] } },
+      { s: 'them', t: "Of course, I'll send the updated link shortly.", k: "물론이죠, 곧 수정된 링크를 보내드리겠습니다." },
+      { s: 'you', t: "Great, I really appreciate your flexibility. Friday, 3 PM Korea time it is.", k: "좋습니다, 유연하게 맞춰주셔서 감사합니다. 금요일 한국 시간 3시로 하죠." },
+    ]
+  },
+  {
+    title: '영어 면접 확인',
+    sub: '진행 언어 안내받을 때',
+    turns: [
+      { s: 'them', t: "I should mention — the interview will be conducted in English. Is that comfortable for you?", k: "말씀드릴 게 있는데 — 면접은 영어로 진행됩니다. 괜찮으세요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I should mention ~ (말씀드릴 게 있는데요)", body: "중요한 정보를 덧붙이기 전 꺼내는 말. '참고로 알려드리자면'. 상대가 미리 알아야 할 점을 정중히 짚을 때 씁니다.", ex: [{ en: "I should mention it's non-refundable.", ko: "환불이 안 된다는 점 말씀드려요." }, { en: "One thing I should mention…", ko: "한 가지 말씀드리면…" }] }, { type: "gram", typeLabel: "문법", head: "be conducted (수동태 — 진행되다)", body: "conduct = (면접·조사를) 진행하다. 수동태 be conducted = 진행되다. the interview will be conducted in English = 면접은 영어로 진행됩니다. 격식체입니다.", ex: [{ en: "The test is conducted online.", ko: "시험은 온라인으로 진행됩니다." }, { en: "The meeting was conducted in English.", ko: "회의는 영어로 진행됐어요." }] }] } },
+      { s: 'you', t: "Yes, that's fine. I'm comfortable communicating in English for work, and I use it regularly in my current role.", k: "네, 괜찮습니다. 업무상 영어 소통에 익숙하고, 현재 직무에서도 자주 씁니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "be comfortable -ing (~하는 게 편하다)", body: "능력을 겸손하면서 자신 있게 표현. in 뒤에 동명사. 'I can'보다 부드럽고 성숙하게 들려 면접에서 선호됩니다.", ex: [{ en: "I'm comfortable working in a team.", ko: "팀으로 일하는 게 편합니다." }, { en: "Are you comfortable with that?", ko: "그거 괜찮으세요?" }] }, { type: "word", typeLabel: "단어", head: "role (직무, 역할)", body: "job과 비슷하지만 '맡은 역할'에 초점. my current role = 현재 제 직무. 면접에서 job보다 세련된 인상을 줍니다.", ex: [{ en: "In my previous role…", ko: "이전 직무에서는…" }, { en: "This role suits me well.", ko: "이 역할이 제게 잘 맞습니다." }] }] } },
+      { s: 'them', t: "Perfect. The senior engineer is based in Singapore, so the whole session will be in English.", k: "좋습니다. 시니어 엔지니어가 싱가포르에 있어서, 면접 전체가 영어로 진행될 거예요." },
+      { s: 'you', t: "Understood, no problem at all. May I ask if it'll be a video call so we can share screens if needed?", k: "알겠습니다, 전혀 문제없습니다. 필요하면 화면 공유가 되도록 화상 통화인지 여쭤봐도 될까요?", note: { points: [{ type: "phrase", typeLabel: "구문", head: "May I ask if ~? (~인지 여쭤봐도 될까요?)", body: "May I ask = 정중한 질문 도입. 뒤의 if는 '~인지 아닌지'(whether). 민감하거나 조심스러운 질문을 부드럽게 꺼낼 때 씁니다.", ex: [{ en: "May I ask if there's parking?", ko: "주차가 되는지 여쭤봐도 될까요?" }, { en: "May I ask who referred you?", ko: "누가 소개했는지 여쭤도 될까요?" }] }, { type: "gram", typeLabel: "문법", head: "so (that) we can ~ (~할 수 있도록)", body: "so 또는 so that은 '목적'을 나타냅니다. '~하기 위해/~할 수 있게'. 회화에서는 that을 생략하는 경우가 많습니다.", ex: [{ en: "Call me so I can explain.", ko: "설명할 수 있게 전화 주세요." }, { en: "Leave early so you don't miss it.", ko: "놓치지 않게 일찍 출발해요." }] }] } },
+      { s: 'them', t: "Yes, it's a video call on Teams. Feel free to ask them to repeat anything if needed.", k: "네, Teams 화상 통화입니다. 필요하면 언제든 다시 말해달라고 하셔도 됩니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Feel free to ~ (편하게 ~하세요)", body: "'부담 없이 ~해도 된다'고 허락·권유하는 표현. Feel free to ask = 편하게 물어보세요. 친절한 안내에 자주 등장합니다.", ex: [{ en: "Feel free to call anytime.", ko: "언제든 편하게 전화하세요." }, { en: "Feel free to look around.", ko: "편하게 둘러보세요." }] }, { type: "phrase", typeLabel: "구문", head: "if needed (필요하면)", body: "'if it is needed'의 줄임. 문장 끝에 붙여 '필요할 경우'를 간결하게 표현합니다. if necessary와 같습니다.", ex: [{ en: "Add more if needed.", ko: "필요하면 더 넣으세요." }, { en: "I'll help if needed.", ko: "필요하면 도울게요." }] }] } },
+      { s: 'you', t: "Thank you, that's reassuring. I look forward to speaking with both of them.", k: "감사합니다, 안심이 되네요. 두 분과 이야기 나누길 기대하겠습니다." },
+    ]
+  },
+  {
+    title: '합류 가능 시점',
+    sub: '입사 시기 질문',
+    turns: [
+      { s: 'them', t: "Before we finalize, may I ask — if things go well, when would you be able to start?", k: "마무리하기 전에 여쭤볼게요 — 잘 진행된다면, 언제부터 합류 가능하세요?", note: { points: [{ type: "word", typeLabel: "단어", head: "finalize (최종 확정하다)", body: "'마무리 짓다, 최종 결정하다'. before we finalize = 확정하기 전에. 일정·계약을 마무리하는 맥락에서 씁니다.", ex: [{ en: "Let's finalize the details.", ko: "세부사항을 확정하죠." }, { en: "Nothing is finalized yet.", ko: "아직 확정된 건 없어요." }] }, { type: "idiom", typeLabel: "관용", head: "if things go well (잘 진행된다면)", body: "'일이 잘 풀리면'. 면접·협상에서 긍정적 가정을 부드럽게 꺼내는 표현. go well = (일이) 잘되다.", ex: [{ en: "If things go well, we'll expand.", ko: "잘되면 확장할 거예요." }, { en: "How did it go?", ko: "어떻게 됐어요?" }] }] } },
+      { s: 'you', t: "I'm currently employed, so I'd need about a month for the notice period and handover.", k: "현재 재직 중이라, 인수인계로 한 달 정도 필요합니다.", note: { points: [{ type: "word", typeLabel: "단어", head: "handover (인수인계)", body: "hand over(넘겨주다)의 명사형. 후임에게 업무를 넘기는 과정. notice period(통보 기간)와 짝으로 이직 대화에 자주 등장합니다.", ex: [{ en: "I'll do a proper handover.", ko: "제대로 인수인계하겠습니다." }, { en: "The handover takes two weeks.", ko: "인수인계에 2주 걸립니다." }] }, { type: "word", typeLabel: "단어", head: "currently (현재)", body: "now보다 격식 있는 '현재, 지금'. currently employed = 현재 재직 중. 면접·이메일에서 세련되게 쓰입니다.", ex: [{ en: "I'm currently based in Seoul.", ko: "현재 서울에 있습니다." }, { en: "She's currently on leave.", ko: "그녀는 현재 휴가 중입니다." }] }] } },
+      { s: 'them', t: "That's completely normal. So roughly four weeks from an offer?", k: "전혀 이상하지 않습니다. 그럼 오퍼 이후 대략 4주 정도인가요?", note: { points: [{ type: "phrase", typeLabel: "구문", head: "four weeks from an offer (오퍼로부터 4주 후)", body: "'from + 기준점' = ~로부터/이후. four weeks from an offer = 오퍼를 받고 4주 뒤. 시점을 기준으로 기간을 셀 때 씁니다.", ex: [{ en: "two days from now", ko: "지금부터 이틀 후" }, { en: "a month from signing", ko: "서명 후 한 달" }] }] } },
+      { s: 'you', t: "Yes, around four weeks. I'd make sure the transition is smooth on my current side as well.", k: "네, 약 4주입니다. 현 직장 쪽 인수인계도 매끄럽게 마무리하겠습니다." },
+      { s: 'them', t: "Good to know. Is the timing flexible if the team needs you a little sooner?", k: "알겠습니다. 혹시 팀에서 조금 더 일찍 필요로 하면 시점 조정이 가능할까요?", note: { points: [{ type: "word", typeLabel: "단어", head: "flexible (유연한, 조정 가능한)", body: "일정·조건이 '고정되지 않고 바꿀 수 있는'. Is the timing flexible? = 시점 조정이 가능한가요? 협상에서 매우 자주 쓰입니다.", ex: [{ en: "My schedule is flexible.", ko: "제 일정은 유연해요." }, { en: "Are the terms flexible?", ko: "조건이 협의 가능한가요?" }] }, { type: "word", typeLabel: "단어", head: "sooner (더 일찍)", body: "soon(곧)의 비교급 = '더 빨리'. a little sooner = 조금 더 일찍. the sooner the better = 빠를수록 좋다.", ex: [{ en: "Can we meet sooner?", ko: "더 일찍 만날 수 있을까요?" }, { en: "The sooner, the better.", ko: "빠를수록 좋아요." }] }] } },
+      { s: 'you', t: "I'd do my best to accommodate. If needed, I could discuss a shorter handover with my current team.", k: "최대한 맞춰보겠습니다. 필요하다면 현 팀과 더 짧은 인수인계를 논의해볼 수 있습니다." },
+      { s: 'them', t: "That's great to hear. That timeline works for us.", k: "좋네요. 그 일정이면 저희도 괜찮습니다." },
+      { s: 'you', t: "Thank you. I appreciate you asking upfront — it helps to be clear from the start.", k: "감사합니다. 먼저 물어봐주셔서 좋네요 — 처음부터 명확한 게 도움이 됩니다." },
+    ]
+  },
+  {
+    title: '이메일 철자 확인',
+    sub: '연락처 불러주기',
+    turns: [
+      { s: 'them', t: "I'll be sending the meeting details by email. Could you confirm your address?", k: "미팅 정보를 이메일로 보내드릴게요. 주소를 확인해주시겠어요?" },
+      { s: 'you', t: "Of course. Let me spell it out to be sure — it's d, o, h, y, u, n, then the rest as on my application.", k: "그럼요. 확실하게 철자를 불러드릴게요 — d, o, h, y, u, n, 나머지는 지원서와 동일합니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "spell it out (철자를 하나씩 불러주다)", body: "out이 '끝까지 다 펼친다'는 뉘앙스. spell out = 한 글자씩 또박또박 불러주다. 이메일·이름 확인의 필수 표현입니다.", ex: [{ en: "Let me spell that out.", ko: "철자를 불러드릴게요." }, { en: "Could you spell out the street name?", ko: "길 이름 철자를 불러주시겠어요?" }] }, { type: "phrase", typeLabel: "구문", head: "as on my application (지원서에 있는 그대로)", body: "as = '~와 같이, ~대로'. as on + 문서 = '(그 문서)에 적힌 대로'. 반복을 피하고 간결하게 '동일하다'를 표현합니다.", ex: [{ en: "Same as before.", ko: "전과 동일해요." }, { en: "As shown in the email.", ko: "이메일에 나온 대로요." }] }] } },
+      { s: 'them', t: "Let me read it back… got it. And is this phone number the best way to reach you?", k: "다시 읽어볼게요… 확인했습니다. 그리고 이 전화번호가 연락하기 가장 좋은 방법인가요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "the best way to reach you (연락하기 가장 좋은 방법)", body: "reach = (연락이) 닿다. the best way to reach you = 당신에게 연락하는 최선의 방법. 연락처 확인 시 정중한 표현입니다.", ex: [{ en: "What's the best way to reach you?", ko: "어떻게 연락드리면 될까요?" }, { en: "You can reach me by email.", ko: "이메일로 연락하시면 돼요." }] }] } },
+      { s: 'you', t: "Yes, this number works anytime. You can also email me if I miss a call.", k: "네, 이 번호 언제든 괜찮습니다. 전화를 놓치면 이메일 주셔도 됩니다." },
+      { s: 'them', t: "Perfect. Just so you know, the email may come from a roche.com address.", k: "좋습니다. 참고로, 이메일이 roche.com 주소에서 올 수 있어요.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Just so you know, ~ (참고로 알려드리면)", body: "상대가 알아두면 좋을 정보를 가볍게 덧붙이는 표현. '미리 말해두자면'. 친절한 사전 안내에 쓰입니다.", ex: [{ en: "Just so you know, we close at 6.", ko: "참고로 저희 6시에 닫아요." }, { en: "Just so you know, it might rain.", ko: "혹시 몰라 말씀드리면, 비 올 수도 있어요." }] }] } },
+      { s: 'you', t: "Good to know — I'll watch for it and check my spam folder just in case.", k: "알려주셔서 감사합니다 — 잘 확인하고, 혹시 모르니 스팸함도 보겠습니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Good to know (알아두면 좋네요 / 알려줘서 고마워요)", body: "상대가 유용한 정보를 줬을 때 가볍게 받는 말. '그거 알아둘게요'에 가까운 뉘앙스로, 감사 표현으로도 자연스럽습니다.", ex: [{ en: "Good to know, thanks!", ko: "좋은 정보네요, 고마워요!" }, { en: "That's good to know.", ko: "그건 알아두면 좋겠네요." }] }, { type: "idiom", typeLabel: "관용", head: "watch for it (그것을 잘 지켜보다/주시하다)", body: "watch for = '~을 기다리며 주의 깊게 보다'. 이메일·연락을 '잘 살피겠다'는 뜻. look out for도 같은 의미입니다.", ex: [{ en: "I'll watch for your reply.", ko: "답장 기다리며 잘 볼게요." }, { en: "Watch for the sign on your left.", ko: "왼쪽 표지판을 잘 보세요." }] }, { type: "idiom", typeLabel: "관용", head: "just in case (혹시 몰라서, 만일을 대비해)", body: "'만약의 경우에 대비해'. 문장 끝에 붙여 '혹시 모르니'라는 안전장치 뉘앙스를 줍니다. 매우 자주 쓰는 관용구입니다.", ex: [{ en: "Bring an umbrella just in case.", ko: "혹시 모르니 우산 챙겨요." }, { en: "I saved a copy just in case.", ko: "혹시 몰라 사본을 저장했어요." }] }] } },
+      { s: 'them', t: "Great, I have everything I need.", k: "좋습니다, 필요한 건 다 받았어요." },
+      { s: 'you', t: "Wonderful, thank you. I'll keep an eye out for your email.", k: "좋습니다, 감사합니다. 이메일 기다리고 있겠습니다." },
+    ]
+  },
+  {
+    title: '통화 품질 불량',
+    sub: '소리가 끊길 때',
+    turns: [
+      { s: 'them', t: "So the interview will be on Tuesday at— …—via Teams, and—", k: "면접은 화요일 ―시에… ―Teams로, 그리고―" },
+      { s: 'you', t: "I'm sorry, you're breaking up a little. Could you repeat the day and time?", k: "죄송해요, 소리가 좀 끊깁니다. 날짜와 시간을 다시 말씀해주시겠어요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "you're breaking up (소리가 끊겨요)", body: "전화·화상 통화에서 상대 목소리가 끊길 때 쓰는 고정 표현. break up = (신호가) 끊기다. 'The line is breaking up'도 같은 뜻입니다.", ex: [{ en: "Sorry, you're breaking up.", ko: "죄송해요, 소리가 끊겨요." }, { en: "The signal keeps breaking up.", ko: "신호가 계속 끊겨요." }] }, { type: "word", typeLabel: "단어", head: "a little (조금, 약간) — 완곡어법", body: "'조금'을 덧붙여 불평을 부드럽게 만듭니다. 'You're breaking up'보다 'a little'을 넣으면 덜 직접적이고 정중해집니다.", ex: [{ en: "It's a little loud here.", ko: "여기가 좀 시끄럽네요." }, { en: "I'm a little confused.", ko: "제가 조금 헷갈려요." }] }] } },
+      { s: 'them', t: "Is this better? I said Tuesday at 2 PM, via Teams.", k: "지금은 좀 나은가요? 화요일 오후 2시, Teams로요." },
+      { s: 'you', t: "Yes, that's much clearer now, thank you. Tuesday at 2 PM Korea time, via Teams — correct?", k: "네, 훨씬 잘 들려요, 감사합니다. 화요일 한국 시간 2시, Teams로 — 맞나요?" },
+      { s: 'them', t: "Correct. Did you also catch the part about sending your portfolio?", k: "맞아요. 포트폴리오 보내는 부분도 들으셨나요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "catch (알아듣다, 포착하다)", body: "catch = (말·정보를) 알아듣다. Did you catch ~? = ~을 들으셨어요?/이해하셨어요? 통화에서 '놓쳤는지' 확인할 때 씁니다.", ex: [{ en: "Did you catch his name?", ko: "그분 이름 들으셨어요?" }, { en: "Sorry, I didn't catch that.", ko: "죄송해요, 못 알아들었어요." }] }] } },
+      { s: 'you', t: "Sorry, I missed that — could you say it once more? I don't want to miss anything important.", k: "죄송해요, 그 부분을 놓쳤어요 — 한 번만 더 말씀해주시겠어요? 중요한 걸 놓치고 싶지 않아서요.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I missed that (그 부분을 놓쳤어요)", body: "miss = (말·정보를) 못 듣고 놓치다. 'I didn't hear'보다 자연스럽습니다. 되물을 때 자책 없이 가볍게 쓸 수 있습니다.", ex: [{ en: "Sorry, I missed your name.", ko: "죄송해요, 성함을 못 들었어요." }, { en: "Did I miss anything?", ko: "제가 놓친 거 있나요?" }] }, { type: "phrase", typeLabel: "구문", head: "once more (한 번 더)", body: "again과 같지만 약간 더 정중하고 차분한 느낌. say it once more = 한 번 더 말해주세요. one more time도 비슷합니다.", ex: [{ en: "Let's try once more.", ko: "한 번 더 해봐요." }, { en: "Could you check once more?", ko: "한 번만 더 확인해주시겠어요?" }] }] } },
+      { s: 'them', t: "No problem — there's nothing else to send. Just join on time.", k: "괜찮습니다 — 따로 보낼 건 없어요. 시간 맞춰 접속만 하세요." },
+      { s: 'you', t: "Perfect. Sorry again about the connection — thank you for your patience.", k: "좋습니다. 연결 상태 다시 한번 죄송해요 — 기다려주셔서 감사합니다." },
+    ]
+  },
+  {
+    title: '마무리 + 준비물 확인',
+    sub: '깔끔하게 끝내기',
+    turns: [
+      { s: 'them', t: "I think that's everything. Do you have any questions for me?", k: "이게 다인 것 같네요. 제게 궁금한 점 있으세요?", note: { points: [{ type: "phrase", typeLabel: "구문", head: "That's everything (그게 다예요)", body: "'할 말/안건이 끝났다'는 마무리 신호. I think that's everything = 이게 전부인 것 같네요. 통화를 정리할 때 자주 나옵니다.", ex: [{ en: "That's everything for today.", ko: "오늘은 이게 다예요." }, { en: "Is that everything?", ko: "그게 전부인가요?" }] }] } },
+      { s: 'you', t: "Just one — is there anything I should prepare or bring to the interview?", k: "하나만요 — 면접에 준비하거나 가져갈 게 있을까요?" },
+      { s: 'them', t: "Nothing specific. Just be ready to talk through your experience.", k: "특별한 건 없어요. 경력에 대해 이야기할 준비만 해 오시면 됩니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "talk through ~ (~을 차근차근 설명하다)", body: "talk through = (처음부터 끝까지) 짚어가며 이야기하다. talk through your experience = 경력을 풀어서 설명하다. 면접 준비 안내에 적합합니다.", ex: [{ en: "Let me talk you through it.", ko: "제가 차근차근 설명해 드릴게요." }, { en: "We talked through the plan.", ko: "계획을 하나씩 짚어봤어요." }] }, { type: "word", typeLabel: "단어", head: "specific (구체적인, 특정한)", body: "'딱 정해진, 구체적인'. Nothing specific = 특별히 정해진 건 없음. 무난하게 '별것 없다'고 답할 때 씁니다.", ex: [{ en: "Anything specific in mind?", ko: "특별히 생각하는 거 있어요?" }, { en: "No specific reason.", ko: "특별한 이유는 없어요." }] }] } },
+      { s: 'you', t: "Sounds good. So to confirm everything — Thursday, 2 PM Korea time, online via Teams, and I'll receive the link by email. Did I get that right?", k: "좋습니다. 전체 정리하면 — 목요일 한국 시간 2시, Teams 화상, 링크는 이메일로. 맞나요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "Sounds good (좋네요 / 그렇게 하죠)", body: "제안에 가볍게 동의하는 만능 표현. 'That sounds good'의 줄임. 일정·계획에 'OK'를 자연스럽게 표현합니다.", ex: [{ en: "Sounds good to me.", ko: "저는 좋아요." }, { en: "That sounds great.", ko: "아주 좋네요." }] }, { type: "idiom", typeLabel: "관용", head: "Did I get that right? (제가 맞게 이해했나요?)", body: "get ~ right = ~을 정확히 이해하다/맞히다. 복창 후 확인하는 마무리 표현. 'Is that correct?'와 함께 통화 마무리의 핵심입니다.", ex: [{ en: "Did I get your name right?", ko: "성함 맞게 들었나요?" }, { en: "I hope I got that right.", ko: "제대로 이해했길 바라요." }] }] } },
+      { s: 'them', t: "Yes, that's all correct.", k: "네, 모두 맞습니다." },
+      { s: 'you', t: "Wonderful. Thank you so much for your help with the scheduling — I really appreciate it. Have a great day.", k: "좋습니다. 일정 조율 도와주셔서 정말 감사합니다. 좋은 하루 보내세요.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I really appreciate it (정말 감사합니다)", body: "appreciate = (호의를) 고맙게 여기다. 'thank you'보다 정중하고 진심 어린 느낌. 목적어 it을 꼭 붙입니다(appreciate it).", ex: [{ en: "I appreciate your help.", ko: "도와주셔서 감사합니다." }, { en: "I'd appreciate it if you could.", ko: "해주시면 감사하겠습니다." }] }, { type: "phrase", typeLabel: "구문", head: "help with ~ (~을 도와주다)", body: "help 다음에 with + 명사 = '~을 도와주다'. help with the scheduling = 일정 조율을 도와주다. 무엇을 도왔는지 명시할 때 with를 씁니다.", ex: [{ en: "Thanks for your help with the move.", ko: "이사 도와줘서 고마워요." }, { en: "Can you help with this?", ko: "이것 좀 도와주실래요?" }] }] } },
+    ]
+  },
+  {
+    title: '간단한 자기소개',
+    sub: '"본인 소개 부탁드려요"',
+    turns: [
+      { s: 'them', t: "While I have you — could you briefly introduce yourself before we set the date?", k: "통화하는 김에 — 날짜 정하기 전에 간단히 본인 소개 해주시겠어요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "While I have you (통화하는 김에)", body: "'당신과 연결된 김에'. 전화·대화 중 다른 용건을 자연스럽게 꺼낼 때 쓰는 관용구. '말 나온 김에'에 가깝습니다.", ex: [{ en: "While I have you, one quick question.", ko: "말 나온 김에, 간단한 질문 하나요." }, { en: "While you're here, can you help?", ko: "온 김에 좀 도와줄래요?" }] }, { type: "word", typeLabel: "단어", head: "briefly (간단히, 짧게)", body: "brief(짧은)의 부사형 = '간략하게'. introduce yourself briefly = 간단히 본인 소개를 하다. 면접에서 자주 듣는 단어입니다.", ex: [{ en: "Briefly explain your role.", ko: "역할을 간단히 설명해 주세요." }, { en: "Let me briefly summarize.", ko: "간단히 정리할게요." }] }] } },
+      { s: 'you', t: "Of course. I'm a Field Service Engineer with eight years of experience in medical devices, mainly hemodialysis machines and water systems at Baxter and Vantive.", k: "물론입니다. 의료기기 분야에서 8년 경력의 필드 서비스 엔지니어로, 박스터와 밴티브에서 주로 혈액투석기와 정수 시스템을 담당했습니다.", note: { points: [{ type: "phrase", typeLabel: "구문", head: "with + 기간 + of experience (경력 ~년의)", body: "자기소개의 핵심 틀. 'with eight years of experience in ~' = ~분야 8년 경력의. 명사 experience 앞에 of를 빠뜨리지 마세요.", ex: [{ en: "with five years of experience in sales", ko: "영업 5년 경력의" }, { en: "an engineer with deep experience", ko: "경험이 풍부한 엔지니어" }] }, { type: "word", typeLabel: "단어", head: "mainly (주로)", body: "mostly와 비슷한 '주로, 대부분'. 여러 업무 중 핵심을 짚을 때 씁니다. 발음은 '메인-리'.", ex: [{ en: "I mainly handle repairs.", ko: "주로 수리를 담당합니다." }, { en: "It's mainly about accuracy.", ko: "주로 정확성에 관한 일입니다." }] }] } },
+      { s: 'them', t: "That sounds relevant. What would you say is your strength as an engineer?", k: "관련이 있어 보이네요. 엔지니어로서 본인의 강점은 무엇이라고 생각하세요?", note: { points: [{ type: "word", typeLabel: "단어", head: "relevant (관련 있는, 적합한)", body: "'주제·상황과 연관된'. That sounds relevant = 관련 있어 보이네요. 경력이 직무와 맞닿아 있을 때 면접관이 쓰는 표현입니다.", ex: [{ en: "Is this relevant to the job?", ko: "이게 직무와 관련 있나요?" }, { en: "relevant experience", ko: "관련 경력" }] }, { type: "phrase", typeLabel: "구문", head: "What would you say is ~? (~가 뭐라고 보세요?)", body: "의견을 정중히 묻는 틀. would you say가 들어가 '단정 말고 생각을 말해보라'는 뉘앙스. 면접 단골 질문 형태입니다.", ex: [{ en: "What would you say is the cause?", ko: "원인이 뭐라고 보세요?" }, { en: "What would you say went wrong?", ko: "뭐가 잘못됐다고 보세요?" }] }] } },
+      { s: 'you', t: "I'd say precision and reliability. In dialysis, a small error can affect patient safety, so I always verify with data and trace problems to the root cause.", k: "정밀함과 신뢰성이라고 생각합니다. 투석에서는 작은 오차가 환자 안전에 영향을 줄 수 있어서, 늘 데이터로 확인하고 문제를 근본 원인까지 추적합니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "I'd say ~ (~인 것 같아요 / ~라고 봅니다)", body: "의견을 부드럽게 꺼내는 표현. 'I would say'의 줄임으로, 단정 대신 '제 생각엔' 뉘앙스. 강점·의견 질문에 자연스럽습니다.", ex: [{ en: "I'd say it's my biggest strength.", ko: "제 가장 큰 강점인 것 같아요." }, { en: "I'd say about three years.", ko: "한 3년쯤 된 것 같아요." }] }, { type: "idiom", typeLabel: "관용", head: "trace ~ to the root cause (근본 원인까지 추적하다)", body: "trace = 추적하다, root cause = 근본 원인. 문제를 표면이 아닌 뿌리까지 파고든다는 엔지니어의 핵심 표현. FSE 면접에서 강한 인상을 줍니다.", ex: [{ en: "We traced it to a faulty sensor.", ko: "불량 센서가 원인임을 찾았어요." }, { en: "Find the root cause first.", ko: "먼저 근본 원인을 찾으세요." }] }, { type: "word", typeLabel: "단어", head: "verify (검증하다, 확인하다)", body: "check보다 격식 있는 '(사실·데이터를) 검증하다'. verify with data = 데이터로 확인하다. 정확성을 강조하는 기술 면접에 적합합니다.", ex: [{ en: "Always verify the results.", ko: "항상 결과를 검증하세요." }, { en: "I verified it twice.", ko: "두 번 확인했습니다." }] }] } },
+      { s: 'them', t: "Great. I'm sure the interviewers will want to hear more about that.", k: "좋습니다. 면접관들이 그 부분을 더 듣고 싶어 할 거예요." },
+      { s: 'you', t: "I'd be glad to go into detail then. Thank you for asking.", k: "그때 자세히 말씀드리면 좋겠습니다. 물어봐주셔서 감사합니다." },
+    ]
+  },
+  {
+    title: '지원 동기',
+    sub: '"왜 로슈에 지원했나요?"',
+    turns: [
+      { s: 'them', t: "May I ask what made you apply to Roche?", k: "로슈에 지원하신 이유를 여쭤봐도 될까요?" },
+      { s: 'you', t: "I've spent eight years keeping life-critical devices running, and I want to bring that same precision to diagnostics, where accurate results directly support patient care.", k: "8년간 생명과 직결된 장비를 책임져 왔고, 그 정밀함을 진단 분야로 가져가고 싶습니다. 정확한 검사 결과가 환자 치료에 직접 기여하는 분야니까요.", note: { points: [{ type: "gram", typeLabel: "문법", head: "keeping devices running (keep + 목적어 + -ing)", body: "keep + 목적어 + 동사ing = '~을 계속 ~하게 유지하다'. keep devices running = 장비가 계속 돌아가게 유지하다. running은 '작동 중인' 상태입니다.", ex: [{ en: "Keep the engine running.", ko: "엔진을 켜 두세요." }, { en: "We keep the line moving.", ko: "라인이 멈추지 않게 합니다." }] }, { type: "word", typeLabel: "단어", head: "life-critical (생명과 직결된)", body: "critical(중대한) 앞에 life를 붙인 복합어. '고장 나면 생명이 위험한'. 의료기기·항공 등 고위험 장비를 묘사하는 강한 표현입니다.", ex: [{ en: "a life-critical system", ko: "생명과 직결된 시스템" }, { en: "This is mission-critical.", ko: "이건 핵심 중의 핵심이에요." }] }, { type: "idiom", typeLabel: "관용", head: "bring ~ to … (~을 …로 가져가다/적용하다)", body: "bring A to B = A를 B에 가져가다/접목하다. bring that precision to diagnostics = 그 정밀함을 진단 분야에 적용하다. 경력 전환 설명에 딱 맞습니다.", ex: [{ en: "I'll bring my skills to the team.", ko: "제 역량을 팀에 보태겠습니다." }, { en: "She brings energy to the office.", ko: "그녀는 사무실에 활기를 더해요." }] }] } },
+      { s: 'them', t: "So you see your dialysis background as transferable?", k: "그러니까 투석 분야 경력이 (진단으로) 옮겨올 수 있다고 보시는 거군요?", note: { points: [{ type: "word", typeLabel: "단어", head: "transferable (옮겨 적용 가능한)", body: "transfer(옮기다) + able. transferable skills = (다른 분야에도) 적용 가능한 역량. 경력 전환 면접의 핵심 단어입니다.", ex: [{ en: "These are transferable skills.", ko: "이건 어디서나 통하는 역량이에요." }, { en: "Is the experience transferable?", ko: "그 경력이 (이 분야에) 통하나요?" }] }, { type: "phrase", typeLabel: "구문", head: "see A as B (A를 B로 여기다/보다)", body: "see ~ as … = '~을 …로 간주하다'. see your background as transferable = 당신 경력을 옮겨올 수 있는 것으로 보다. 관점을 묻고 답할 때 씁니다.", ex: [{ en: "I see it as an opportunity.", ko: "저는 그걸 기회로 봅니다." }, { en: "They see him as a leader.", ko: "사람들은 그를 리더로 봐요." }] }] } },
+      { s: 'you', t: "Yes, very much. The core is the same — keeping complex equipment accurate and reliable. I'm excited to apply that to Roche's diagnostic systems.", k: "네, 매우 그렇습니다. 핵심은 같습니다 — 복잡한 장비를 정확하고 안정적으로 유지하는 것. 그걸 로슈의 진단 장비에 적용하고 싶어 기대가 큽니다." },
+      { s: 'them', t: "That's a clear motivation. Thank you.", k: "동기가 분명하네요. 감사합니다." },
+      { s: 'you', t: "Thank you for asking — I look forward to sharing more in the interview.", k: "물어봐주셔서 감사합니다 — 면접에서 더 말씀드릴 수 있기를 기대합니다." },
+    ]
+  },
+  {
+    title: '현재 연봉 안내',
+    sub: '"현재 연봉이 어떻게 되세요?"',
+    turns: [
+      { s: 'them', t: "For our records — could you share your current total compensation?", k: "기록 차원에서 — 현재 총보상을 알려주시겠어요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "For our records (기록 차원에서, 기록을 위해)", body: "'(공식) 기록에 남기기 위해'. 정보를 요청하는 정중한 명분으로 자주 씁니다. for the record(분명히 해두자면)와는 조금 다릅니다.", ex: [{ en: "For our records, your full name?", ko: "기록을 위해, 성함 전체를요?" }, { en: "Just for our records.", ko: "기록 차원에서요." }] }, { type: "word", typeLabel: "단어", head: "share (알려주다, 공유하다)", body: "정보 맥락에서 share = '(정보를) 알려주다'. could you share ~? = ~을 알려주시겠어요? tell보다 부드럽고 정중합니다.", ex: [{ en: "Could you share your number?", ko: "번호를 알려주시겠어요?" }, { en: "I'd be happy to share that.", ko: "기꺼이 알려드릴게요." }] }] } },
+      { s: 'you', t: "Sure. My current total compensation is around 73 million won a year, including base salary, fixed allowances, and a target bonus.", k: "네. 현재 총보상은 연 약 7,300만 원이며, 기본급, 고정 수당, 목표 성과급이 포함된 금액입니다.", note: { points: [{ type: "word", typeLabel: "단어", head: "total compensation (총보상)", body: "기본급+수당+성과급을 모두 합한 '총 보상'. salary(기본급)와 구분됩니다. 연봉 협상에서 base salary보다 total compensation으로 말하면 더 높은 기준점이 됩니다.", ex: [{ en: "What's the total compensation?", ko: "총보상이 어떻게 되나요?" }, { en: "Base is lower, but total comp is strong.", ko: "기본급은 낮아도 총보상은 좋아요." }] }, { type: "word", typeLabel: "단어", head: "allowance / target bonus (수당 / 목표 성과급)", body: "allowance = 수당(식대·교통비 등), target bonus = 목표 달성 시 받는 성과급. 연봉 구성을 설명할 때 쓰는 필수 용어입니다.", ex: [{ en: "a meal allowance", ko: "식대 수당" }, { en: "The target bonus is 15%.", ko: "목표 성과급은 15%입니다." }] }, { type: "phrase", typeLabel: "구문", head: "~ a year (연간, 1년에)", body: "금액 뒤에 a year = '1년에'. per year(격식)와 같습니다. 73 million won a year = 연 7,300만 원. a month(월), an hour(시급)도 같은 방식입니다.", ex: [{ en: "It pays 50,000 dollars a year.", ko: "연 5만 달러를 받아요." }, { en: "Twice a month.", ko: "한 달에 두 번." }] }] } },
+      { s: 'them', t: "I see. Is most of that base, or is a large part variable?", k: "그렇군요. 대부분 기본급인가요, 아니면 변동급 비중이 큰가요?", note: { points: [{ type: "word", typeLabel: "단어", head: "base vs variable (기본급 vs 변동급)", body: "base = 고정 기본급, variable = 성과에 따라 달라지는 변동급. 연봉 구조를 물을 때 쓰는 대비 용어입니다.", ex: [{ en: "Is it base or commission?", ko: "기본급인가요 수당인가요?" }, { en: "Most of it is variable.", ko: "대부분 변동급이에요." }] }] } },
+      { s: 'you', t: "Most of it is fixed — base and allowances. The bonus is a smaller, performance-based portion on top.", k: "대부분 고정입니다 — 기본급과 수당이요. 성과급은 그 위에 얹어지는 작은 성과 기반 부분입니다.", note: { points: [{ type: "word", typeLabel: "단어", head: "fixed vs performance-based (고정 vs 성과 기반)", body: "fixed = 고정된(매달 정해진), performance-based = 성과에 따라 달라지는. 연봉 구조를 정확히 아는 사람으로 보이게 하는 대비 표현입니다.", ex: [{ en: "a fixed salary", ko: "고정급" }, { en: "performance-based pay", ko: "성과 기반 급여" }] }, { type: "idiom", typeLabel: "관용", head: "on top (그 위에 추가로)", body: "on top (of that) = '그 위에 더해서, 추가로'. 기본급 외에 성과급이 '얹어진다'는 뉘앙스. a bonus on top = 추가 보너스.", ex: [{ en: "Tax is added on top.", ko: "세금이 추가로 붙어요." }, { en: "Benefits on top of salary.", ko: "급여에 더해 복지까지." }] }] } },
+      { s: 'them', t: "That's helpful, thank you. I'll note that down.", k: "도움이 되네요, 감사합니다. 적어두겠습니다." },
+      { s: 'you', t: "Happy to provide documentation later if that's useful for the process.", k: "필요하시면 이후에 증빙 자료도 기꺼이 제공하겠습니다." },
+    ]
+  },
+  {
+    title: '희망 연봉 안내',
+    sub: '"희망 연봉이 있으신가요?"',
+    turns: [
+      { s: 'them', t: "And do you have a salary expectation in mind?", k: "그리고 희망하시는 연봉이 있으신가요?", note: { points: [{ type: "idiom", typeLabel: "관용", head: "in mind (염두에 둔, 생각하는)", body: "'마음에 두고 있는'. a salary expectation in mind = 생각하는 희망 연봉. have ~ in mind = ~을 염두에 두다.", ex: [{ en: "Do you have a date in mind?", ko: "생각하는 날짜 있으세요?" }, { en: "I have something in mind.", ko: "생각해 둔 게 있어요." }] }, { type: "word", typeLabel: "단어", head: "expectation (기대치, 희망 수준)", body: "expect(기대하다)의 명사형. salary expectation = 희망 연봉. 협상에서 '얼마를 바라는지'를 묻는 표현입니다.", ex: [{ en: "What are your salary expectations?", ko: "희망 연봉이 어떻게 되세요?" }, { en: "manage expectations", ko: "기대치를 조율하다" }] }] } },
+      { s: 'you', t: "I'm looking for somewhere in the range of 84 to 87 million won, though I'm open to discussing the overall package.", k: "8,400만 원에서 8,700만 원 정도를 희망하지만, 전체 처우 패키지를 두고 논의할 여지는 열려 있습니다.", note: { points: [{ type: "phrase", typeLabel: "구문", head: "in the range of A to B (A~B 정도 범위로)", body: "희망 연봉을 단일 숫자 대신 '범위'로 제시하는 협상 표현. in the range of 84 to 87 million = 8,400만~8,700만 정도. 유연성을 보이면서 하한선을 지킵니다.", ex: [{ en: "in the range of 50 to 60K", ko: "5만~6만 달러 정도" }, { en: "somewhere around that range", ko: "대략 그 범위쯤요" }] }, { type: "idiom", typeLabel: "관용", head: "I'm open to ~ (~에 열려 있다 / 논의 가능하다)", body: "be open to + 명사/동명사 = '~을 받아들일 의향이 있다'. 협상에서 '고정된 입장이 아니다'를 보여주는 핵심 표현입니다.", ex: [{ en: "I'm open to suggestions.", ko: "제안에 열려 있어요." }, { en: "I'm open to relocating.", ko: "이주도 고려할 수 있어요." }] }, { type: "word", typeLabel: "단어", head: "overall package (전체 처우 패키지)", body: "연봉만이 아니라 보너스·복지·휴가 등을 합한 '전체 조건'. salary 한 가지가 아닌 package로 말하면 협상 폭이 넓어집니다.", ex: [{ en: "Look at the whole package.", ko: "전체 조건을 보세요." }, { en: "The package includes benefits.", ko: "처우에 복지가 포함돼요." }] }] } },
+      { s: 'them', t: "May I ask how you arrived at that range?", k: "그 범위를 어떻게 산정하셨는지 여쭤봐도 될까요?" },
+      { s: 'you', t: "It reflects my current compensation plus a reasonable step up for the move. My current company also covers my insurance contributions in full, which I've factored in.", k: "현재 보상에 이직에 따른 합리적인 인상을 더한 수준입니다. 현 직장이 4대보험 부담분을 전액 지원해주는데, 그 부분도 감안했습니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "a step up (한 단계 도약 / 인상)", body: "step up = '한 단계 올라섬'. 연봉 맥락에선 '(이직에 따른) 인상'. a reasonable step up = 합리적인 수준의 인상. 승진·발전에도 씁니다.", ex: [{ en: "This job is a step up.", ko: "이 일은 한 단계 도약이에요." }, { en: "a step up in responsibility", ko: "책임이 한 단계 커지는 것" }] }, { type: "idiom", typeLabel: "관용", head: "factor ~ in (~을 감안/고려하다)", body: "factor in = 계산·판단에 '~을 반영하다'. which I've factored in = 그 부분도 감안했다. 연봉 산정 근거를 논리적으로 보일 때 유용합니다.", ex: [{ en: "Did you factor in tax?", ko: "세금도 감안했어요?" }, { en: "Factor in the commute time.", ko: "통근 시간도 고려하세요." }] }, { type: "phrase", typeLabel: "구문", head: "cover ~ in full (~을 전액 부담하다)", body: "cover = (비용을) 부담하다, in full = 전액. covers my contributions in full = 부담분을 전액 대준다. 현 직장의 강점을 협상 근거로 쓰는 표현입니다.", ex: [{ en: "The company covers it in full.", ko: "회사가 전액 부담해요." }, { en: "paid in full", ko: "전액 납부된" }] }] } },
+      { s: 'them', t: "Understood. That's a fair point — I'll pass it along to the team.", k: "알겠습니다. 합당한 말씀이네요 — 팀에 전달하겠습니다.", note: { points: [{ type: "idiom", typeLabel: "관용", head: "a fair point (일리 있는 말)", body: "'타당한 지적'. 상대 주장이 합리적임을 인정하는 표현. That's a fair point = 합당한 말씀이네요.", ex: [{ en: "That's a fair point.", ko: "일리 있는 말이네요." }, { en: "Fair enough.", ko: "그럴 만하네요 / 알겠어요." }] }, { type: "idiom", typeLabel: "관용", head: "pass it along (전달하다)", body: "pass along = (정보·메시지를) 다른 사람에게 넘기다. pass it along to the team = 팀에 전달하다. pass on도 같은 뜻입니다.", ex: [{ en: "I'll pass it along.", ko: "전달하겠습니다." }, { en: "Pass it on to her, please.", ko: "그녀에게 전해주세요." }] }] } },
+      { s: 'you', t: "Thank you. I'm confident we can find a number that works for both sides.", k: "감사합니다. 양측 모두에게 맞는 금액을 찾을 수 있으리라 믿습니다." },
+    ]
+  }
+];
+
+// ============================ RENDER ============================
+const sectionsEl = document.getElementById('sections');
+const tabsEl = document.getElementById('tabs');
+let current = 0;
+const learned = new Set();
+
+function noteHTML(note) {
+  if (!note) return '';
+  const pts = note.points.map(p => {
+    const exs = (p.ex || []).map(e =>
+      `<div class="ex"><div class="ex-en">${e.en}</div>${e.ko ? `<div class="ex-ko">${e.ko}</div>` : ''}</div>`
+    ).join('');
+    return `<div class="pt">
+      <div class="pt-head"><span class="chip ${p.type}">${p.typeLabel}</span>${p.head}</div>
+      <div>${p.body}</div>
+      ${exs}
+    </div>`;
+  }).join('');
+  return `<details class="learn">
+    <summary><span class="tri">▶</span> <span class="lbl-type">Learn</span> 알아두면 좋은 표현 · 예시 보기</summary>
+    <div class="learn-body">${pts}</div>
+  </details>`;
+}
+
+function lineHTML(b, si, bi) {
+  return b.lines.map((l, li) => `
+    <div class="line ${l.primary ? 'primary' : ''}" data-key="${si}-${bi}-${li}" data-en="${encodeURIComponent(l.en)}">
+      <span class="opt-num">${li+1}</span>
+      <div class="en">${l.en}${l.primary ? '<span class="badge-best">추천</span>' : ''}</div>
+      <div class="ko-trans">${l.ko}</div>
+      <span class="copy-hint">탭하면 복사 ⧉</span>
+    </div>
+    ${noteHTML(l.note)}
+  `).join('');
+}
+
+function blockHTML(b, si, bi) {
+  return `
+    <div class="scenario">
+      <div class="scenario-trigger">
+        <div class="trigger-ico">${bi+1}</div>
+        <div class="trigger-text">
+          <div class="when">${b.when}</div>
+          <div class="situ">${b.situ}</div>
+          <div class="situ-en">${b.situEn}</div>
+        </div>
+      </div>
+      <div class="lines-label">골라 쓰는 표현</div>
+      ${lineHTML(b, si, bi)}
+    </div>
+  `;
+}
+
+function tipHTML(t) {
+  return `<div class="tip ${t.type}"><span class="tip-ico">${t.ico}</span><div class="tip-body">${t.body}</div></div>`;
+}
+
+SECTIONS.forEach((s, si) => {
+  const sec = document.createElement('div');
+  sec.className = 'section' + (si === 0 ? ' active' : '');
+  sec.dataset.idx = si;
+  sec.innerHTML = `
+    <div class="section-head">
+      <span class="section-tag ${s.tagClass}">${s.tag}</span>
+      <h2>${s.title} <span style="font-size:15px;color:var(--mute);font-weight:600;">${s.ko}</span></h2>
+      <p class="desc">${s.desc}</p>
+    </div>
+    ${si === 1 ? tzBoxHTML() : ''}
+    ${s.blocks.map((b, bi) => blockHTML(b, si, bi)).join('')}
+    ${s.tips.map(tipHTML).join('')}
+  `;
+  sectionsEl.appendChild(sec);
+
+  const tab = document.createElement('button');
+  tab.className = 'tab' + (si === 0 ? ' active' : '');
+  tab.innerHTML = `<span class="num">0${si+1}</span> ${s.title}`;
+  tab.onclick = () => goTo(si);
+  tabsEl.appendChild(tab);
+});
+
+// ============ RENDER DIALOGUE SCENARIOS SECTION ============
+const dlgSec = document.createElement('div');
+dlgSec.className = 'section';
+dlgSec.dataset.idx = SECTIONS.length; // will sit right after the 5 main sections
+function turnHTML(t) {
+  const av = t.s === 'you' ? 'Me' : 'CN';
+  const who = t.s === 'you' ? 'You · 나' : 'Coordinator · 담당자';
+  const ko = t.k ? `<span class="ko-sub">${t.k}</span>` : '';
+  const dataEn = t.s === 'you' ? ` data-en="${encodeURIComponent(t.t)}"` : '';
+  const note = t.note ? `<div class="turn-note">${noteHTML(t.note)}</div>` : '';
+  return `
+    <div class="turn ${t.s}">
+      <div class="avatar">${av}</div>
+      <div class="bubble-wrap">
+        <div class="who">${who}</div>
+        <div class="bubble"${dataEn}>${t.t}${ko}</div>
+      </div>
+    </div>${note}`;
+}
+function dlgCardHTML(d, i) {
+  const youLines = d.turns.filter(t => t.s === 'you').map(t => t.t).join('\n\n');
+  return `
+    <div class="scn-card">
+      <div class="scn-header">
+        <div class="scn-no">${i+1}</div>
+        <div>
+          <div class="scn-title">${d.title}</div>
+          <div class="scn-sub">${d.sub}</div>
+        </div>
+      </div>
+      <div class="dialogue">
+        ${d.turns.map(turnHTML).join('')}
+        <button class="copy-you-btn" data-youlines="${encodeURIComponent(youLines)}">내 대사만 한번에 복사 ⧉</button>
+      </div>
+    </div>`;
+}
+dlgSec.innerHTML = `
+  <div class="section-head">
+    <span class="section-tag">실전 대화</span>
+    <h2>Mock Dialogues <span style="font-size:15px;color:var(--mute);font-weight:600;">예상 통화 14개 — 주고받는 실제 흐름</span></h2>
+    <p class="desc">담당자와 도현님이 번갈아 대화하는 14가지 상황입니다. 파란 말풍선은 상대, 주황 말풍선은 내 대사예요. 일정 조율 10개에 더해, 자기소개·지원동기·연봉 관련 5개를 추가했습니다. 내 대사를 탭하면 복사되고, 맨 아래 버튼으로 한 시나리오의 내 대사를 통째로 복사할 수도 있습니다.</p>
+  </div>
+  <div class="scn-intro">
+    <span class="ico">🎭</span>
+    <p>읽기만 하지 말고 <b>상대 대사는 눈으로, 내 대사는 소리 내어</b> 따라 해보세요. 실제 통화처럼 흐름을 타는 연습이 됩니다. 같은 상황도 표현이 조금씩 다르니, 입에 붙는 버전을 고르면 됩니다.</p>
+  </div>
+  ${DIALOGUES.map(dlgCardHTML).join('')}
+  <div class="tip warn"><span class="tip-ico">💰</span><div class="tip-body"><b>연봉 질문이 폰콜에 나오면 — 짧게, 레인지로.</b> 현재 약 7,300만(총보상), 희망 8,400~8,700만으로 답하되 "전체 패키지 협의 가능"을 꼭 붙이세요. 4대보험 전액 지원은 강력한 근거이니 자연스럽게 언급하면 좋습니다. 다만 폰콜 단계에선 깊이 들어가지 말고, 본 협상은 면접 이후로 미루는 게 유리합니다.</div></div>
+  <div class="tip"><span class="tip-ico">🔁</span><div class="tip-body"><b>자기소개·지원동기는 폰콜용 축약 버전입니다.</b> 여기서 다 쏟아내지 마세요. "면접에서 더 자세히 말씀드리겠다"로 여운을 남기는 게 핵심. 깊은 답변은 실제 면접의 몫입니다.</div></div>
+`;
+sectionsEl.appendChild(dlgSec);
+
+const dlgTab = document.createElement('button');
+dlgTab.className = 'tab';
+dlgTab.innerHTML = `<span class="num">🎭</span> 실전 대화`;
+dlgTab.onclick = () => goTo(SECTIONS.length);
+tabsEl.appendChild(dlgTab);
+
+// Extra toolkit section
+const extraSec = document.createElement('div');
+extraSec.className = 'section';
+extraSec.dataset.idx = SECTIONS.length + 1;
+extraSec.innerHTML = `
+  <div class="section-head">
+    <span class="section-tag">${EXTRA.tag}</span>
+    <h2>${EXTRA.title} <span style="font-size:15px;color:var(--mute);font-weight:600;">${EXTRA.ko}</span></h2>
+    <p class="desc">${EXTRA.desc}</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:14px;">
+    <div class="mini-card">
+      <h4><span class="dot"></span>전화 영어 핵심 단어</h4>
+      <div class="vocab-row"><span class="term">Notice period</span><span class="mean">인수인계 기간</span></div>
+      <div class="vocab-row"><span class="term">Availability</span><span class="mean">가능한 시간</span></div>
+      <div class="vocab-row"><span class="term">Reschedule</span><span class="mean">일정 변경</span></div>
+      <div class="vocab-row"><span class="term">In person</span><span class="mean">대면으로</span></div>
+      <div class="vocab-row"><span class="term">Get back to you</span><span class="mean">다시 연락드리다</span></div>
+      <div class="vocab-row"><span class="term">Works for me</span><span class="mean">저는 괜찮습니다</span></div>
+    </div>
+    <div class="mini-card">
+      <h4><span class="dot"></span>날짜·시간 말하기</h4>
+      <div class="vocab-row"><span class="term">this coming Tuesday</span><span class="mean">돌아오는 화요일</span></div>
+      <div class="vocab-row"><span class="term">the week after next</span><span class="mean">다다음 주</span></div>
+      <div class="vocab-row"><span class="term">first thing in the morning</span><span class="mean">아침 일찍</span></div>
+      <div class="vocab-row"><span class="term">early / late afternoon</span><span class="mean">이른/늦은 오후</span></div>
+      <div class="vocab-row"><span class="term">2 PM sharp</span><span class="mean">정각 2시</span></div>
+      <div class="vocab-row"><span class="term">half past three</span><span class="mean">3시 30분</span></div>
+    </div>
+  </div>
+
+  <div class="mini-card" style="margin-bottom:14px;">
+    <h4><span class="dot"></span>발음 — 한국인이 자주 흘리는 단어</h4>
+    <div class="pron-row"><span class="word">available</span><span class="say">어-<span class="stress">베이</span>-러-블 (강세 2번째)</span></div>
+    <div class="pron-row"><span class="word">schedule</span><span class="say"><span class="stress">스케</span>-쥴 (영국: <span class="stress">쉐</span>-쥴)</span></div>
+    <div class="pron-row"><span class="word">interview</span><span class="say"><span class="stress">인</span>-터-뷰 (강세 1번째)</span></div>
+    <div class="pron-row"><span class="word">comfortable</span><span class="say"><span class="stress">컴</span>(프)-터-블 — '포터블' 아님</span></div>
+    <div class="pron-row"><span class="word">Thursday</span><span class="say"><span class="stress">써r</span>-즈데이 — th 혀 살짝</span></div>
+    <div class="pron-row"><span class="word">appreciate</span><span class="say">어-<span class="stress">프리</span>-쉬-에잇</span></div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:14px;">
+    <div class="mini-card">
+      <h4><span class="dot"></span>돌발 상황 대처</h4>
+      <div class="phrase-chip" data-en="${encodeURIComponent("Sorry, I'm in a noisy place — could I call you right back?")}">
+        <div class="pe">Sorry, I'm in a noisy place — could I call you right back?</div>
+        <div class="pk">주변이 시끄러울 때 — 다시 걸어도 될까요?</div>
+      </div>
+      <div class="phrase-chip" data-en="${encodeURIComponent("Could you hold on for just a second, please?")}">
+        <div class="pe">Could you hold on for just a second, please?</div>
+        <div class="pk">잠깐만 기다려 주시겠어요?</div>
+      </div>
+      <div class="phrase-chip" data-en="${encodeURIComponent("I'm sorry, you're breaking up a little.")}">
+        <div class="pe">I'm sorry, you're breaking up a little.</div>
+        <div class="pk">소리가 좀 끊겨요 (통화 품질)</div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <h4><span class="dot"></span>일정 변경이 필요하면</h4>
+      <div class="phrase-chip" data-en="${encodeURIComponent("Would it be possible to reschedule to another day?")}">
+        <div class="pe">Would it be possible to reschedule to another day?</div>
+        <div class="pk">다른 날로 변경 가능할까요?</div>
+      </div>
+      <div class="phrase-chip" data-en="${encodeURIComponent("I have a conflict that morning — could we do the afternoon?")}">
+        <div class="pe">I have a conflict that morning — could we do the afternoon?</div>
+        <div class="pk">그날 오전은 일정이 겹쳐서 — 오후 가능할까요?</div>
+      </div>
+      <div class="phrase-chip" data-en="${encodeURIComponent("Could we find a slot later in the week?")}">
+        <div class="pe">Could we find a slot later in the week?</div>
+        <div class="pk">그 주 후반으로 시간을 잡을 수 있을까요?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-card" style="margin-bottom:14px;">
+    <h4><span class="dot"></span>전화 매너 — 5가지 황금률</h4>
+    <div class="vocab-row"><span class="term">1. 받자마자 천천히</span><span class="mean">첫 문장은 의식적으로 느리게</span></div>
+    <div class="vocab-row"><span class="term">2. 메모하며 통화</span><span class="mean">날짜·시간·플랫폼 받아쓰기</span></div>
+    <div class="vocab-row"><span class="term">3. 막히면 되묻기</span><span class="mean">"Sorry?"는 실례 아님</span></div>
+    <div class="vocab-row"><span class="term">4. 끝에 복창</span><span class="mean">합의 내용 한 번 더 확인</span></div>
+    <div class="vocab-row"><span class="term">5. 미소 띤 목소리</span><span class="mean">표정이 톤에 묻어남</span></div>
+  </div>
+
+  <div class="tip"><span class="tip-ico">📋</span><div class="tip-body"><b>통화 직전 체크리스트:</b> 조용한 장소 확보 · 펜과 메모지 · 일정표(캘린더) 열어두기 · 이 페이지 띄워두기 · 물 한 잔. 준비가 떨림을 줄입니다.</div></div>
+
+  <div class="tip warn"><span class="tip-ico">🌏</span><div class="tip-body"><b>중국 번호 표시 주의:</b> +86으로 시작하는 모르는 번호가 떠도 받으세요. 스팸처럼 보여도 로슈 중국 지사일 수 있습니다. 못 받았다면 음성사서함을 확인하고, 위 "다시 걸기" 표현으로 회신하면 됩니다.</div></div>
+`;
+sectionsEl.appendChild(extraSec);
+
+const extraTab = document.createElement('button');
+extraTab.className = 'tab';
+extraTab.innerHTML = `<span class="num">＋</span> 부록`;
+extraTab.onclick = () => goTo(SECTIONS.length + 1);
+tabsEl.appendChild(extraTab);
+
+function tzBoxHTML() {
+  return `
+  <div class="tz-box">
+    <h4>🕐 시차 빠른 참조</h4>
+    <p>한국이 중국보다 <b>1시간 빠릅니다.</b> 면접 시간을 들으면 머릿속에서 바로 변환하세요.</p>
+    <div class="tz-cols">
+      <div class="tz-col">
+        <div class="place">Korea (KST)</div>
+        <div class="flag">🇰🇷</div>
+        <div class="note">오후 <b>3:00</b></div>
+      </div>
+      <div class="tz-arrow">→</div>
+      <div class="tz-col">
+        <div class="place">China (CST)</div>
+        <div class="flag">🇨🇳</div>
+        <div class="note">오후 <b>2:00</b></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================ INTERACTION ============================
+const total = SECTIONS.reduce((a, s) => a + s.blocks.reduce((x, b) => x + b.lines.length, 0), 0);
+document.getElementById('ptotal').textContent = total;
+
+function updateProgress() {
+  document.getElementById('plearned').textContent = learned.size;
+  document.getElementById('pfill').style.width = (learned.size / total * 100) + '%';
+}
+
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+document.addEventListener('click', (e) => {
+  const line = e.target.closest('.line');
+  if (line) {
+    const en = decodeURIComponent(line.dataset.en);
+    copyText(en);
+    line.classList.add('copied');
+    learned.add(line.dataset.key);
+    updateProgress();
+    showToast('복사됨 — 입에 붙여보세요 🗣️');
+    setTimeout(() => line.classList.remove('copied'), 1200);
+    return;
+  }
+  const chip = e.target.closest('.phrase-chip');
+  if (chip && chip.dataset.en) {
+    copyText(decodeURIComponent(chip.dataset.en));
+    chip.classList.add('copied');
+    showToast('복사됨!');
+    setTimeout(() => chip.classList.remove('copied'), 1200);
+    return;
+  }
+  // dialogue: single "you" bubble
+  const bubble = e.target.closest('.turn.you .bubble');
+  if (bubble && bubble.dataset.en) {
+    copyText(decodeURIComponent(bubble.dataset.en));
+    bubble.classList.add('copied');
+    showToast('내 대사 복사됨 — 소리 내어 🗣️');
+    setTimeout(() => bubble.classList.remove('copied'), 1200);
+    return;
+  }
+  // dialogue: copy all "you" lines in a scenario
+  const youBtn = e.target.closest('.copy-you-btn');
+  if (youBtn && youBtn.dataset.youlines) {
+    copyText(decodeURIComponent(youBtn.dataset.youlines));
+    showToast('이 시나리오의 내 대사 전체 복사됨!');
+    const orig = youBtn.textContent;
+    youBtn.textContent = '복사 완료 ✓';
+    setTimeout(() => youBtn.textContent = orig, 1300);
+  }
+});
+
+// ============================ NAVIGATION ============================
+const allSections = () => document.querySelectorAll('.section');
+const allTabs = () => document.querySelectorAll('.tab');
+const maxIdx = SECTIONS.length + 1; // dialogues + extra are the last two
+
+function goTo(idx) {
+  current = idx;
+  allSections().forEach(s => s.classList.toggle('active', +s.dataset.idx === idx));
+  allTabs().forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.getElementById('prevBtn').disabled = (idx === 0);
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = (idx === maxIdx);
+  if (idx === maxIdx) nextBtn.textContent = '끝 ✓';
+  else if (idx === SECTIONS.length - 1) nextBtn.textContent = '실전 대화 →';
+  else if (idx === SECTIONS.length) nextBtn.textContent = '부록 보기 →';
+  else nextBtn.textContent = '다음 →';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('prevBtn').onclick = () => { if (current > 0) goTo(current - 1); };
+document.getElementById('nextBtn').onclick = () => { if (current < maxIdx) goTo(current + 1); };
+
+updateProgress();
+goTo(0);
+
+// ============================ THEME TOGGLE ============================
+(function() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const icon = document.getElementById('ttIcon');
+  const label = document.getElementById('ttLabel');
+  // detect initial preference
+  let dark = false;
+  try {
+    dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch(e) { dark = false; }
+
+  function apply() {
+    if (dark) {
+      root.setAttribute('data-theme', 'dark');
+      icon.textContent = '☀️';
+      label.textContent = '라이트';
+    } else {
+      root.removeAttribute('data-theme');
+      icon.textContent = '🌙';
+      label.textContent = '다크';
+    }
+  }
+  apply();
+  btn.addEventListener('click', () => { dark = !dark; apply(); });
+})();
+</script>
+</body>
+</html>
